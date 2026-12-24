@@ -260,8 +260,20 @@ const GETALLEN = 'zero one two three four five six seven eight nine ten eleven t
 function gezegdGoed(gehoord, v) {
   return gehoord.some(zin => {
     const tekst = kaal(zin).replace(/\b\d+\b/g, n => GETALLEN[n] || n);
-    return v.goede.some(g => ` ${tekst} `.includes(` ${kaal(g)} `)) || telt(kijkNa(tekst, { ...v, hoofdletters: false }));
+    if (v.goede.some(g => ` ${tekst} `.includes(` ${kaal(g)} `))) return true;
+    // een ander bestaand woord ("ship" bij "sheep") is niet goed, ook al lijkt het erop
+    return !Object.hasOwn(woordenboek, tekst) && telt(kijkNa(tekst, { ...v, hoofdletters: false }));
   });
+}
+// wat betekent het verkeerde woord? Eerst de eigen lijsten, dan het woordenboek. Onbekend: niets.
+let woordenboek = {};
+function betekenis(gehoord) {
+  const tekst = kaal(gehoord).replace(/^\d+$/, n => GETALLEN[n] || n);
+  const eigen = data.toetsen.flatMap(t => t.woorden || []).find(w => kaal(w.en) === tekst);
+  if (eigen) return eigen.nl;
+  const zoek = w => (Object.hasOwn(woordenboek, w) ? woordenboek[w] : null);
+  // meervoud: "bananas" en "boxes" opzoeken als "banana" en "box"
+  return zoek(tekst) || (/[^s]s$/.test(tekst) && tekst.length > 3 && (zoek(tekst.slice(0, -1)) || zoek(tekst.replace(/es$/, '')))) || null;
 }
 const SPRAAKFOUT = {
   'not-allowed': 'De microfoon staat uit. Vraag papa of mama om hem aan te zetten.',
@@ -288,12 +300,13 @@ function zeggen(kind, t) {
     const v = rij.shift();
     let pogingen = 0;
     const melding = el('div', { role: 'status' });
-    const af = goed => {
+    const af = (goed, gemist) => {
       if (goed) gelukt++;
       // één keer terug laten komen, want de browser verstaat ook wel eens iets verkeerd
       if (!goed && !v.terug) rij.splice(Math.min(3, rij.length), 0, { ...v, terug: true }); else klaar++;
       const verder = el('button', { class: 'knop vol', type: 'button', onclick: volgende }, 'Volgende');
-      melding.replaceChildren(goed ? nakijk('goed', v) : el('p', {}, 'Luister en zeg het na: '), el('p', { class: 'vraag', lang: 'en' }, v.antwoord));
+      melding.replaceChildren(...[gemist && el('p', {}, gemist)].filter(Boolean),
+        goed ? nakijk('goed', v) : el('p', {}, `${v.vraag} is in het Engels:`), el('p', { class: 'vraag', lang: 'en' }, v.antwoord));
       knoppen.replaceChildren(...[verder, luister(v.engels)].filter(Boolean));
       app.querySelector('.balk').replaceWith(balk(klaar, totaal));
       verder.focus();
@@ -315,13 +328,16 @@ function zeggen(kind, t) {
         clearTimeout(klok); luisteraar = null;
         try { h.abort(); } catch { /* was al gestopt */ }
         praat.disabled = false; praat.textContent = 'Zeg het nog eens';
-        if (gemist) { stil = 0; if (++pogingen >= 3) return af(false); }
-        melding.replaceChildren(el('p', {}, tekst));
+        if (gemist) { stil = 0; if (++pogingen >= 3) return af(false, tekst); }
+        melding.replaceChildren(el('p', {}, tekst), gemist ? el('p', {}, 'Probeer het nog eens.') : '');
       };
       const naarZelf = tekst => { stop(tekst, false); zelf = true; reden = tekst; rij.unshift(v); volgende(); };
       const einde = () => {
         if (!bezig()) return;
-        if (gehoord.length) return stop(`Ik hoorde: "${gehoord[0].trim()}". Probeer het nog eens.`, true);
+        if (gehoord.length) {
+          const woord = gehoord[0].trim(), nl = betekenis(woord);
+          return stop(`Ik hoorde "${woord}".` + (nl ? ` Dat betekent "${nl}".` : ''), true);
+        }
         if (++stil >= 2) return naarZelf('Ik kan je niet horen.');
         stop('Ik hoorde niks. Praat iets harder.', false);
       };
@@ -420,6 +436,7 @@ async function haal(pad) {
   try {
     data = await haal('toetsen/index.json');
     data.toetsen = await Promise.all(data.toetsen.map(async id => ({ ...await haal(`toetsen/${id}.json`), id })));
+    haal('woordenboek.json').then(w => { woordenboek = w; }).catch(() => { /* kan zonder */ });
   } catch (e) {
     console.error(e);
     return toon(el('h1', {}, 'Laden lukt niet'), el('p', {}, 'Kijk of je internet hebt en probeer het opnieuw.'),
