@@ -1,0 +1,29 @@
+{
+  "voor": ["nora"],
+  "vak": "Spelling",
+  "titel": "Werkwoorden in de tegenwoordige tijd",
+  "opdracht": "Vul het werkwoord in. Het gebeurt nu.",
+  "precies": true,
+  "uitleg": [
+    {"titel": "Hoe begin je?", "tekst": "Zoek de ik-vorm. Bij worden is dat: ik word."},
+    {"titel": "Wanneer komt er een t bij?", "tekst": "Bij hij, zij, het en jij: ik-vorm + t. Hij wordt, jij wordt."},
+    {"titel": "En als jij erachter staat?", "tekst": "Dan komt er geen t bij. Word jij morgen tien?"},
+    {"titel": "Twijfel je?", "tekst": "Zet er lopen neer. Hoor je loopt, dan komt er een t bij. Hij loopt, dus hij wordt."}
+  ],
+  "vragen": [
+    {"vraag": "Ik ___ morgen tien jaar. (worden)", "antwoord": "word", "fout": ["wordt", "wort"], "uitleg": "Bij ik schrijf je de ik-vorm, zonder extra t."},
+    {"vraag": "Hij ___ later piloot. (worden)", "antwoord": "wordt", "fout": ["word", "wort"], "uitleg": "Hij, zij of het: ik-vorm + t. word + t = wordt."},
+    {"vraag": "___ jij snel boos? (worden)", "antwoord": "Word", "fout": ["Wordt", "Wort"], "uitleg": "Jij staat achter het werkwoord, dus geen t erbij."},
+    {"vraag": "Mijn zus ___ haar sleutels niet. (vinden)", "antwoord": "vindt", "uitleg": "Hij, zij of het: ik-vorm + t. vind + t = vindt."},
+    {"vraag": "Ik ___ dit een leuk boek. (vinden)", "antwoord": "vind", "uitleg": "Bij ik schrijf je de ik-vorm, zonder extra t."},
+    {"vraag": "___ jij spruitjes lekker? (vinden)", "antwoord": "Vind", "fout": ["Vindt", "Vint"], "uitleg": "Jij staat achter het werkwoord, dus geen t erbij."},
+    {"vraag": "De hond ___ door het bos. (lopen)", "antwoord": "loopt", "uitleg": "Hij, zij of het: ik-vorm + t. loop + t = loopt."},
+    {"vraag": "Opa ___ de krant. (lezen)", "antwoord": "leest", "uitleg": "Hij, zij of het: ik-vorm + t. lees + t = leest."},
+    {"vraag": "De juf ___ mijn vraag. (beantwoorden)", "antwoord": "beantwoordt", "fout": ["beantwoord", "beantwoort"], "uitleg": "Hij, zij of het: ik-vorm + t. beantwoord + t = beantwoordt."},
+    {"vraag": "Het vuur ___ goed. (branden)", "antwoord": "brandt", "uitleg": "Hij, zij of het: ik-vorm + t. brand + t = brandt."},
+    {"vraag": "Wij ___ op de bus. (wachten)", "antwoord": "wachten", "uitleg": "Bij wij schrijf je het hele werkwoord."},
+    {"vraag": "Jij ___ te hard. (praten)", "antwoord": "praat", "fout": ["praatt", "praad"], "uitleg": "De ik-vorm is praat. Er staat al een t, dus er komt er geen bij."},
+    {"vraag": "Papa ___ de auto. (wassen)", "antwoord": "wast", "uitleg": "Hij, zij of het: ik-vorm + t. was + t = wast."},
+    {"vraag": "Jij ___ heel snel. (rijden)", "antwoord": "rijdt", "fout": ["rijd", "rijt"], "uitleg": "Jij staat voor het werkwoord: ik-vorm + t. rijd + t = rijdt."}
+  ]
+}

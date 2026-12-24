@@ -75,7 +75,7 @@ function kijkNa(gegeven, v) {
     const lengte = ok[bij].length;
     if (lengte >= 3 && g.length >= 2 && kleinste <= Math.max(1, Math.round(lengte / 3)) &&
       andere.every(a => verschil(g, a) > kleinste)) oordeel = 'lijkt';
-  } else if (ok.some(o => o.length >= 4 && !/\d/.test(o) && afstand(g, o) === 1)) return 'bijna';
+  } else if (!v.precies && ok.some(o => o.length >= 4 && !/\d/.test(o) && afstand(g, o) === 1)) return 'bijna';
   if (oordeel !== 'fout' && v.hoofdletters && hoofdletters(gegeven) !== hoofdletters(v.goede[bij])) return 'bijna';
   return oordeel;
 }
@@ -97,7 +97,7 @@ function woordVraag(toets, w, naar, typen) {
 }
 function stofVraag(v, toets) {
   return {
-    bron: v, vraag: v.vraag, antwoord: String(v.antwoord), goede: [v.antwoord, ...(v.ook || [])].map(String),
+    bron: v, kop: toets.opdracht, precies: toets.precies, vraag: v.vraag, antwoord: String(v.antwoord), goede: [v.antwoord, ...(v.ook || [])].map(String),
     andere: [], uitleg: v.uitleg, taal: 'nl', hoofdletters: v.hoofdletters ?? toets.hoofdletters, keuzes: v.fout ? schud([v.antwoord, ...v.fout].map(String)) : null
   };
 }

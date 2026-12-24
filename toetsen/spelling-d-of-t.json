@@ -1,0 +1,26 @@
+{
+  "voor": ["nora"],
+  "vak": "Spelling",
+  "titel": "d of t aan het eind",
+  "opdracht": "Schrijf het hele woord. Is het een d of een t?",
+  "precies": true,
+  "uitleg": [
+    {"titel": "Hoor je een t aan het eind?", "tekst": "Maak het woord langer. Hoor je dan een d, schrijf dan een d. Hond, want honden."}
+  ],
+  "vragen": [
+    {"vraag": "De hon_ blaft.", "antwoord": "hond", "fout": ["hont"], "uitleg": "Maak het woord langer: honden. Je hoort een d."},
+    {"vraag": "Ik lees de kran_.", "antwoord": "krant", "uitleg": "Maak het woord langer: kranten. Je hoort een t."},
+    {"vraag": "Het paar_ staat in de wei.", "antwoord": "paard", "uitleg": "Maak het woord langer: paarden. Je hoort een d."},
+    {"vraag": "We slapen in een ten_.", "antwoord": "tent", "fout": ["tend"], "uitleg": "Maak het woord langer: tenten. Je hoort een t."},
+    {"vraag": "Ik eet een boterham van bruin broo_.", "antwoord": "brood", "uitleg": "Maak het woord langer: broden. Je hoort een d."},
+    {"vraag": "We bouwen een kasteel op het stran_.", "antwoord": "strand", "fout": ["strant"], "uitleg": "Maak het woord langer: stranden. Je hoort een d."},
+    {"vraag": "De boo_ vaart op het meer.", "antwoord": "boot", "fout": ["bood"], "uitleg": "Maak het woord langer: boten. Je hoort een t."},
+    {"vraag": "Opa draagt een zwarte hoe_.", "antwoord": "hoed", "uitleg": "Maak het woord langer: hoeden. Je hoort een d."},
+    {"vraag": "Mijn beste vrien_ komt spelen.", "antwoord": "vriend", "uitleg": "Maak het woord langer: vrienden. Je hoort een d."},
+    {"vraag": "Ik stuur oma een kaar_.", "antwoord": "kaart", "uitleg": "Maak het woord langer: kaarten. Je hoort een t."},
+    {"vraag": "Januari is de eerste maan_ van het jaar.", "antwoord": "maand", "fout": ["maant"], "uitleg": "Maak het woord langer: maanden. Je hoort een d."},
+    {"vraag": "Ik lig al in be_.", "antwoord": "bed", "uitleg": "Maak het woord langer: bedden. Je hoort een d."},
+    {"vraag": "De plan_ heeft water nodig.", "antwoord": "plant", "fout": ["pland"], "uitleg": "Maak het woord langer: planten. Je hoort een t."},
+    {"vraag": "Het schilderij hangt aan de wan_.", "antwoord": "wand", "fout": ["want"], "uitleg": "Maak het woord langer: wanden. Je hoort een d."}
+  ]
+}

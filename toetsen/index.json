@@ -3,5 +3,17 @@
     { "id": "jesse", "naam": "Jesse", "kleur": "groen" },
     { "id": "nora", "naam": "Nora", "kleur": "paars" }
   ],
-  "toetsen": ["voorbeeld-dieren", "voorbeeld-tafel-5", "tafel-6", "tafel-7", "tafel-8", "tafel-9"]
+  "toetsen": [
+    "voorbeeld-dieren",
+    "voorbeeld-tafel-5",
+    "tafel-6",
+    "tafel-7",
+    "tafel-8",
+    "tafel-9",
+    "spelling-d-of-t",
+    "spelling-enkel-of-dubbel",
+    "spelling-tegenwoordige-tijd",
+    "spelling-verleden-tijd",
+    "spelling-voltooid-deelwoord"
+  ]
 }

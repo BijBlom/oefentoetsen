@@ -1,0 +1,27 @@
+{
+  "voor": ["nora"],
+  "vak": "Spelling",
+  "titel": "Voltooid deelwoord: d of t",
+  "opdracht": "Vul het voltooid deelwoord in.",
+  "precies": true,
+  "uitleg": [
+    {"titel": "Wat is een voltooid deelwoord?", "tekst": "Het staat bij hebben, zijn of worden. Ik heb gespeeld. Vaak begint het met ge-."},
+    {"titel": "Een d of een t?", "tekst": "Denk aan de verleden tijd. Speelde met een d, dus gespeeld. Werkte met een t, dus gewerkt."}
+  ],
+  "vragen": [
+    {"vraag": "Ik heb buiten ___. (spelen)", "antwoord": "gespeeld", "fout": ["gespeelt"], "uitleg": "Maak het langer: gespeelde. Je hoort een d. De verleden tijd is speelde, dus aan het eind een d."},
+    {"vraag": "Wij hebben hard ___. (werken)", "antwoord": "gewerkt", "uitleg": "Maak het langer: gewerkte. Je hoort een t. De verleden tijd is werkte, dus aan het eind een t."},
+    {"vraag": "Papa heeft soep ___. (koken)", "antwoord": "gekookt", "fout": ["gekookd"], "uitleg": "Maak het langer: gekookte. Je hoort een t. De verleden tijd is kookte, dus aan het eind een t."},
+    {"vraag": "Oma heeft de deur ___. (verven)", "antwoord": "geverfd", "fout": ["geverft", "geverfdt"], "uitleg": "Maak het langer: geverfde. Je hoort een d. De verleden tijd is verfde, dus aan het eind een d."},
+    {"vraag": "Zij is naar Spanje ___. (reizen)", "antwoord": "gereisd", "fout": ["gereist", "gereisdt"], "uitleg": "De verleden tijd is reisde, dus aan het eind een d."},
+    {"vraag": "Ik heb lang op jou ___. (wachten)", "antwoord": "gewacht", "uitleg": "De ik-vorm eindigt al op een t. Er komt er geen bij."},
+    {"vraag": "Hij heeft niet ___. (antwoorden)", "antwoord": "geantwoord", "fout": ["geantwoordt", "geantwoort"], "uitleg": "De verleden tijd is antwoordde, dus aan het eind een d."},
+    {"vraag": "Ik heb een tekening ___. (maken)", "antwoord": "gemaakt", "uitleg": "Maak het langer: gemaakte. Je hoort een t. De verleden tijd is maakte, dus aan het eind een t."},
+    {"vraag": "Wij zijn naar school ___. (fietsen)", "antwoord": "gefietst", "fout": ["gefietsd"], "uitleg": "De verleden tijd is fietste, dus aan het eind een t."},
+    {"vraag": "Heb jij dat geluid ___? (horen)", "antwoord": "gehoord", "uitleg": "Maak het langer: gehoorde. Je hoort een d. De verleden tijd is hoorde, dus aan het eind een d."},
+    {"vraag": "De juf heeft een verhaal ___. (vertellen)", "antwoord": "verteld", "fout": ["vertelt", "verteldt"], "uitleg": "Maak het langer: vertelde. Je hoort een d. De verleden tijd is vertelde, dus aan het eind een d."},
+    {"vraag": "Er is iets geks ___. (gebeuren)", "antwoord": "gebeurd", "fout": ["gebeurt", "gebeurdt"], "uitleg": "Maak het langer: gebeurde. Je hoort een d. De verleden tijd is gebeurde, dus aan het eind een d."},
+    {"vraag": "Ik heb mijn tas al ___. (pakken)", "antwoord": "gepakt", "uitleg": "Maak het langer: gepakte. Je hoort een t. De verleden tijd is pakte, dus aan het eind een t."},
+    {"vraag": "De lamp heeft de hele nacht ___. (branden)", "antwoord": "gebrand", "fout": ["gebrandt", "gebrant"], "uitleg": "De ik-vorm eindigt al op een d. Er komt niks bij."}
+  ]
+}
