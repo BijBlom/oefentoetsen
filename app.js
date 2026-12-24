@@ -157,9 +157,7 @@ function kies(kind, t) {
     stand('leren', '1. Leren', 'Bekijk de kaartjes en draai ze om.'),
     stand('oefenen', '2. Oefenen', 'Je ziet meteen of het goed is. Foute vragen komen terug.'),
     stand('toets', '3. Toets', 'Alles door elkaar, net als op school. Je score zie je aan het eind.'),
-    t.woorden && (Herkenning
-      ? stand('zeggen', 'Zeggen', 'Je ziet een Nederlands woord en zegt het in het Engels.')
-      : el('p', { class: 'stil' }, 'Woorden zeggen kan niet in deze browser. Probeer Chrome of Safari.')),
+    t.woorden && stand('zeggen', 'Zeggen', 'Je ziet een Nederlands woord en zegt het in het Engels.'),
     score && el('p', {}, `Je beste toets: ${score.beste}% goed `, sterren(aantalSterren(kind, t))));
 }
 function leren(kind, t) {
@@ -266,16 +264,19 @@ function gezegdGoed(gehoord, v) {
   });
 }
 const SPRAAKFOUT = {
-  'not-allowed': 'De microfoon staat uit. Vraag papa of mama om hem aan te zetten voor deze pagina.',
-  'service-not-allowed': 'Praten werkt hier niet. Open de pagina gewoon in Chrome of Safari.',
+  'not-allowed': 'De microfoon staat uit. Vraag papa of mama om hem aan te zetten.',
+  'service-not-allowed': 'Deze app of browser kan niet meeluisteren. In Chrome of Safari kan het vaak wel.',
   'audio-capture': 'Ik kan geen microfoon vinden.',
-  network: 'Praten werkt alleen met internet.'
+  network: 'Het meeluisteren kan geen verbinding maken.',
+  'language-not-supported': 'Dit apparaat kan geen Engels verstaan.'
 };
 function zeggen(kind, t) {
   const uit = terug(`#${kind.id}/${t.id}`, 'Stoppen');
-  if (!t.woorden || !Herkenning) return kies(kind, t);
+  if (!t.woorden) return kies(kind, t);
   const rij = schud(t.woorden).map(w => woordVraag(t, w, 'en', true)), totaal = rij.length;
-  let klaar = 0, gelukt = 0;
+  let klaar = 0, gelukt = 0, stil = 0;
+  // zonder werkende microfoon: hardop zeggen, luisteren en zelf nakijken
+  let zelf = !Herkenning, reden = zelf ? SPRAAKFOUT['service-not-allowed'] : '';
   const volgende = () => {
     if (!rij.length) {
       toon(uit, el('section', { class: 'blad' }, el('h1', {}, 'Goed gepraat!'),
@@ -297,37 +298,63 @@ function zeggen(kind, t) {
       app.querySelector('.balk').replaceWith(balk(klaar, totaal));
       verder.focus();
     };
-    const praat = el('button', { class: 'knop vol', type: 'button', onclick: () => {
+    const kijkZelf = () => {
+      const knop = (tekst, goed, soort) => el('button', { class: 'knop' + soort, type: 'button', onclick: () => af(goed) }, tekst);
+      melding.replaceChildren(el('p', {}, 'Zo zeg je het:'), el('p', { class: 'vraag', lang: 'en' }, v.antwoord), el('p', {}, 'Zei jij het ook zo?'));
+      knoppen.replaceChildren(...[knop('Ja', true, ' vol'), knop('Nee', false, ''), luister(v.engels)].filter(Boolean));
+      if (kanSpreken) spreek(v.engels);
+    };
+    const luisterMee = () => {
       if (kanSpreken) speechSynthesis.cancel();
       const h = luisteraar = new Herkenning();
-      h.lang = 'en-GB'; h.maxAlternatives = 5; h.interimResults = false;
-      let klaarMetLuisteren = false;
-      const stop = (tekst, telMee) => {
-        if (klaarMetLuisteren || luisteraar !== h) return;
-        klaarMetLuisteren = true; luisteraar = null;
+      h.lang = 'en-GB'; h.maxAlternatives = 5; h.interimResults = true;
+      let gehoord = [], klok;
+      const bezig = () => luisteraar === h;
+      const stop = (tekst, gemist) => {
+        if (!bezig()) return;
+        clearTimeout(klok); luisteraar = null;
+        try { h.abort(); } catch { /* was al gestopt */ }
         praat.disabled = false; praat.textContent = 'Zeg het nog eens';
-        if (telMee && ++pogingen >= 3) return af(false);
+        if (gemist) { stil = 0; if (++pogingen >= 3) return af(false); }
         melding.replaceChildren(el('p', {}, tekst));
       };
-      h.onresult = e => {
-        const gehoord = [...e.results[0]].map(a => a.transcript);
-        if (gezegdGoed(gehoord, v)) { if (luisteraar === h && !klaarMetLuisteren) { klaarMetLuisteren = true; luisteraar = null; af(true); } }
-        else stop(`Ik hoorde: "${gehoord[0].trim()}". Probeer het nog eens.`, true);
+      const naarZelf = tekst => { stop(tekst, false); zelf = true; reden = tekst; rij.unshift(v); volgende(); };
+      const einde = () => {
+        if (!bezig()) return;
+        if (gehoord.length) return stop(`Ik hoorde: "${gehoord[0].trim()}". Probeer het nog eens.`, true);
+        if (++stil >= 2) return naarZelf('Ik kan je niet horen.');
+        stop('Ik hoorde niks. Praat iets harder.', false);
       };
-      h.onerror = e => stop(SPRAAKFOUT[e.error] || 'Ik hoorde niks. Praat iets harder.', false);
-      h.onend = () => stop('Ik hoorde niks. Praat iets harder.', false);
-      praat.disabled = true; praat.textContent = 'Ik luister…'; melding.replaceChildren();
-      try { h.start(); } catch { stop('Praten lukt nu niet. Probeer het nog eens.', false); }
-    } }, 'Zeg het');
+      h.onresult = e => {
+        if (!bezig()) return;
+        const laatste = e.results[e.results.length - 1];
+        const nu = [...laatste].map(a => a.transcript).filter(x => x.trim());
+        if (nu.length) gehoord = nu;
+        if (gezegdGoed(nu, v)) { clearTimeout(klok); luisteraar = null; stil = 0; try { h.abort(); } catch { /* al klaar */ } af(true); }
+        else if (laatste.isFinal && nu.length) einde();
+      };
+      h.onerror = e => {
+        if (!bezig()) return;
+        if (SPRAAKFOUT[e.error]) naarZelf(SPRAAKFOUT[e.error]); else einde();
+      };
+      h.onend = einde;
+      // sommige browsers (vooral op iPad en iPhone) stoppen niet uit zichzelf
+      klok = setTimeout(einde, 7000);
+      praat.disabled = true; praat.textContent = 'Zeg het nu…'; melding.replaceChildren();
+      try { h.start(); } catch { naarZelf(SPRAAKFOUT['service-not-allowed']); }
+    };
+    const praat = el('button', { class: 'knop vol', type: 'button', onclick: () => (zelf ? kijkZelf() : luisterMee()) },
+      zelf ? 'Ik heb het gezegd' : 'Zeg het');
     const knoppen = el('div', { class: 'rij' }, praat,
       el('button', { class: 'knop', type: 'button', onclick: () => { stopLuisteren(); af(false); } }, 'Weet ik niet'));
     toon(uit, balk(klaar, totaal), el('section', { class: 'blad' },
-      el('p', { class: 'stil' }, 'Zeg dit in het Engels'), el('p', { class: 'vraag' }, v.vraag), melding, knoppen));
+      el('p', { class: 'stil' }, 'Zeg dit in het Engels'), el('p', { class: 'vraag' }, v.vraag),
+      zelf && el('p', {}, 'Zeg het hardop en kijk daarna zelf na.'), zelf && el('p', { class: 'stil' }, reden), melding, knoppen));
     praat.focus({ preventScroll: true });
   };
   volgende();
 }
-function stopLuisteren() { const h = luisteraar; luisteraar = null; h?.abort(); }
+function stopLuisteren() { const h = luisteraar; luisteraar = null; try { h?.abort(); } catch { /* al gestopt */ } }
 
 function doeToets(kind, t) {
   const vragen = maakVragen(t, 'toets'), uitslag = [];
