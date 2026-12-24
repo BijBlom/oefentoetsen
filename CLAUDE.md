@@ -1,0 +1,18 @@
+# Oefentoetsen
+
+Statische GitHub-pagina zonder bouwstap. Elke toets is één bestand in `toetsen/`.
+
+## Nieuwe toets toevoegen
+1. Lees de foto of tekst en laat de gelezen stof controleren door de ouder. Twijfel over een woord altijd noemen.
+2. Maak `toetsen/<id>.json` en zet het id in `toetsen/index.json`.
+3. Draai `node controleer.js`.
+
+## Formaat
+- Altijd: `voor` (lijst met kind-id's), `vak`, `titel`. Optioneel: `datum` (JJJJ-MM-DD).
+- Woordjes: `woorden` met `en`, `nl` en optioneel `ook_en` / `ook_nl` (lijst met andere goede antwoorden). `"typen": false` maakt alles meerkeuze.
+- Andere stof: `vragen` met `vraag`, `antwoord`, en optioneel `ook`, `fout` (maakt er meerkeuze van) en `uitleg`. Optioneel `uitleg` op toetsniveau: lijst met `titel` en `tekst`.
+
+## Afspraken
+- De pagina is openbaar: alleen voornamen, geen achternaam, school of groep. Geen foto's van lesmateriaal in de repo.
+- Neem opgaven uit lesmethodes niet letterlijk over. Maak nieuwe vragen over dezelfde stof.
+- Korte zinnen en taal op het niveau van het kind.

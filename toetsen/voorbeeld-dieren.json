@@ -1,0 +1,17 @@
+{
+  "voor": ["nora"],
+  "vak": "Engels",
+  "titel": "Dieren (voorbeeld)",
+  "woorden": [
+    {"en": "dog", "nl": "hond"},
+    {"en": "cat", "nl": "kat", "ook_nl": ["poes"]},
+    {"en": "horse", "nl": "paard"},
+    {"en": "rabbit", "nl": "konijn"},
+    {"en": "bird", "nl": "vogel"},
+    {"en": "sheep", "nl": "schaap"},
+    {"en": "cow", "nl": "koe"},
+    {"en": "pig", "nl": "varken"},
+    {"en": "mouse", "nl": "muis"},
+    {"en": "duck", "nl": "eend"}
+  ]
+}

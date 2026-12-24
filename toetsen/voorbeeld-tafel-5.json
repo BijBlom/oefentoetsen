@@ -1,0 +1,20 @@
+{
+  "voor": ["jesse"],
+  "vak": "Rekenen",
+  "titel": "Tafel van 5 (voorbeeld)",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 5?", "tekst": "Je telt er steeds 5 bij op. Het antwoord eindigt altijd op een 5 of een 0."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 5 =", "antwoord": "5", "uitleg": "1 keer 5 is gewoon 5."},
+    {"vraag": "2 × 5 =", "antwoord": "10", "fout": ["5", "15", "11"], "uitleg": "1 × 5 = 5. Nog 5 erbij is 10."},
+    {"vraag": "3 × 5 =", "antwoord": "15", "uitleg": "2 × 5 = 10. Nog 5 erbij is 15."},
+    {"vraag": "4 × 5 =", "antwoord": "20", "fout": ["15", "25", "21"], "uitleg": "3 × 5 = 15. Nog 5 erbij is 20."},
+    {"vraag": "5 × 5 =", "antwoord": "25", "uitleg": "4 × 5 = 20. Nog 5 erbij is 25."},
+    {"vraag": "6 × 5 =", "antwoord": "30", "fout": ["25", "35", "31"], "uitleg": "5 × 5 = 25. Nog 5 erbij is 30."},
+    {"vraag": "7 × 5 =", "antwoord": "35", "uitleg": "6 × 5 = 30. Nog 5 erbij is 35."},
+    {"vraag": "8 × 5 =", "antwoord": "40", "fout": ["35", "45", "41"], "uitleg": "7 × 5 = 35. Nog 5 erbij is 40."},
+    {"vraag": "9 × 5 =", "antwoord": "45", "uitleg": "8 × 5 = 40. Nog 5 erbij is 45."},
+    {"vraag": "10 × 5 =", "antwoord": "50", "fout": ["45", "55", "51"], "uitleg": "9 × 5 = 45. Nog 5 erbij is 50."}
+  ]
+}

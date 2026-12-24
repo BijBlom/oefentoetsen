@@ -1,0 +1,7 @@
+{
+  "kinderen": [
+    { "id": "jesse", "naam": "Jesse", "kleur": "groen" },
+    { "id": "nora", "naam": "Nora", "kleur": "paars" }
+  ],
+  "toetsen": ["voorbeeld-dieren", "voorbeeld-tafel-5"]
+}
