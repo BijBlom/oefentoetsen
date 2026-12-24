@@ -62,6 +62,7 @@ const hoofdletters = s => String(s).trim().replace(/^(the|a|an|to|de|het|een) (?
 /* goed  = helemaal goed
    lijkt = Engels dat erop lijkt: telt als goed, met de juiste spelling erbij
    bijna = kleine spelfout in het Nederlands, of hoofdletter vergeten als die telt
+   v.gezegd = uitgesproken: lijkt het evenveel op een ander woord uit de lijst, dan toch goed
    v.andere = antwoorden van andere vragen: "house" is geen spelfout van "horse" */
 function kijkNa(gegeven, v) {
   if (v.keuzes) return gegeven === v.antwoord ? 'goed' : 'fout';
@@ -74,7 +75,7 @@ function kijkNa(gegeven, v) {
     bij = d.indexOf(kleinste);
     const lengte = ok[bij].length;
     if (lengte >= 3 && g.length >= 2 && kleinste <= Math.max(1, Math.round(lengte / 3)) &&
-      andere.every(a => verschil(g, a) > kleinste)) oordeel = 'lijkt';
+      andere.every(a => verschil(g, a) > kleinste - (v.gezegd ? 1 : 0))) oordeel = 'lijkt';
   } else if (!v.precies && ok.some(o => o.length >= 4 && !/\d/.test(o) && afstand(g, o) === 1)) return 'bijna';
   if (oordeel !== 'fout' && v.hoofdletters && hoofdletters(gegeven) !== hoofdletters(v.goede[bij])) return 'bijna';
   return oordeel;
@@ -301,14 +302,13 @@ function oefenen(kind, t) {
 const Herkenning = window.SpeechRecognition || window.webkitSpeechRecognition;
 let luisteraar;
 const GETALLEN = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
-// gehoord = wat de browser denkt te horen, beste gok eerst. "it's a carrot" mag ook.
-function gezegdGoed(gehoord, v) {
-  return gehoord.some(zin => {
-    const tekst = kaal(zin).replace(/\b\d+\b/g, n => GETALLEN[n] || n);
-    if (v.goede.some(g => ` ${tekst} `.includes(` ${kaal(g)} `))) return true;
-    // een ander bestaand woord ("ship" bij "sheep") is niet goed, ook al lijkt het erop
-    return !Object.hasOwn(woordenboek, tekst) && telt(kijkNa(tekst, { ...v, hoofdletters: false }));
-  });
+/* gehoord = wat de browser denkt te horen, beste gok eerst. "it's a carrot" mag ook.
+   lijkt = klinkt erop ("ship" bij "sheep"): telt als goed, behalve als het een ander woord uit de lijst is */
+function hoorNa(gehoord, v) {
+  const zinnen = gehoord.map(z => kaal(z).replace(/\b\d+\b/g, n => GETALLEN[n] || n));
+  if (zinnen.some(z => v.goede.some(g => ` ${z} `.includes(` ${kaal(g)} `)))) return 'goed';
+  if (!zinnen.length || v.andere.some(a => kaal(a) === zinnen[0])) return 'fout';
+  return zinnen.some(z => telt(kijkNa(z, { ...v, hoofdletters: false, gezegd: true }))) ? 'lijkt' : 'fout';
 }
 // wat betekent het verkeerde woord? Eerst de eigen lijsten, dan het woordenboek. Onbekend: niets.
 let woordenboek = {};
@@ -350,8 +350,8 @@ function zeggen(kind, t) {
       // één keer terug laten komen, want de browser verstaat ook wel eens iets verkeerd
       if (!goed && !v.terug) rij.splice(Math.min(3, rij.length), 0, { ...v, terug: true }); else klaar++;
       const verder = el('button', { class: 'knop vol', type: 'button', onclick: volgende }, 'Volgende');
-      melding.replaceChildren(...[gemist && el('p', {}, gemist)].filter(Boolean),
-        goed ? nakijk('goed', v) : el('p', {}, `${v.vraag} is in het Engels:`), el('p', { class: 'vraag', lang: 'en' }, v.antwoord));
+      melding.replaceChildren(...[gemist && el('p', {}, gemist), goed && nakijk('goed', v)].filter(Boolean),
+        goed ? (gemist ? el('p', {}, 'Het lijkt er al goed op. Zo zeg je het precies:') : '') : el('p', {}, `${v.vraag} is in het Engels:`), el('p', { class: 'vraag', lang: 'en' }, v.antwoord));
       knoppen.replaceChildren(...[verder, luister(v.engels)].filter(Boolean));
       app.querySelector('.balk').replaceWith(balk(klaar, totaal));
       verder.focus();
@@ -376,12 +376,18 @@ function zeggen(kind, t) {
         if (gemist) { stil = 0; if (++pogingen >= 3) return af(false, tekst); }
         melding.replaceChildren(el('p', {}, tekst), gemist ? el('p', {}, 'Probeer het nog eens.') : '');
       };
+      const raak = tekst => {
+        clearTimeout(klok); luisteraar = null; stil = 0;
+        try { h.abort(); } catch { /* al klaar */ }
+        af(true, tekst);
+      };
       const naarZelf = tekst => { stop(tekst, false); zelf = true; reden = tekst; rij.unshift(v); volgende(); };
       const einde = () => {
         if (!bezig()) return;
         if (gehoord.length) {
           const woord = gehoord[0].trim(), nl = betekenis(woord);
-          return stop(`Ik hoorde "${woord}".` + (nl ? ` Dat betekent "${nl}".` : ''), true);
+          const tekst = `Ik hoorde "${woord}".` + (nl ? ` Dat betekent "${nl}".` : '');
+          return hoorNa(gehoord, v) === 'lijkt' ? raak(tekst) : stop(tekst, true);
         }
         if (++stil >= 2) return naarZelf('Ik kan je niet horen.');
         stop('Ik hoorde niks. Praat iets harder.', false);
@@ -391,7 +397,7 @@ function zeggen(kind, t) {
         const laatste = e.results[e.results.length - 1];
         const nu = [...laatste].map(a => a.transcript).filter(x => x.trim());
         if (nu.length) gehoord = nu;
-        if (gezegdGoed(nu, v)) { clearTimeout(klok); luisteraar = null; stil = 0; try { h.abort(); } catch { /* al klaar */ } af(true); }
+        if (hoorNa(nu, v) === 'goed') raak();
         else if (laatste.isFinal && nu.length) einde();
       };
       h.onerror = e => {
