@@ -1,0 +1,21 @@
+{
+  "voor": ["jesse"],
+  "tafel": 10,
+  "vak": "Rekenen",
+  "titel": "Tafel van 10",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 10?", "tekst": "Zet een 0 achter het getal. 7 × 10 is 70."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 10 =", "antwoord": "10", "uitleg": "1 keer 10 is gewoon 10."},
+    {"vraag": "2 × 10 =", "antwoord": "20", "fout": ["10", "30", "22"], "uitleg": "Zet een 0 achter de 2. Dat is 20."},
+    {"vraag": "3 × 10 =", "antwoord": "30", "uitleg": "Zet een 0 achter de 3. Dat is 30."},
+    {"vraag": "4 × 10 =", "antwoord": "40", "fout": ["30", "50", "38"], "uitleg": "Zet een 0 achter de 4. Dat is 40."},
+    {"vraag": "5 × 10 =", "antwoord": "50", "uitleg": "Zet een 0 achter de 5. Dat is 50."},
+    {"vraag": "6 × 10 =", "antwoord": "60", "fout": ["50", "70", "62"], "uitleg": "Zet een 0 achter de 6. Dat is 60."},
+    {"vraag": "7 × 10 =", "antwoord": "70", "uitleg": "Zet een 0 achter de 7. Dat is 70."},
+    {"vraag": "8 × 10 =", "antwoord": "80", "fout": ["70", "90", "78"], "uitleg": "Zet een 0 achter de 8. Dat is 80."},
+    {"vraag": "9 × 10 =", "antwoord": "90", "uitleg": "Zet een 0 achter de 9. Dat is 90."},
+    {"vraag": "10 × 10 =", "antwoord": "100", "fout": ["90", "110", "102"], "uitleg": "Zet een 0 achter de 10. Dat is 100."}
+  ]
+}

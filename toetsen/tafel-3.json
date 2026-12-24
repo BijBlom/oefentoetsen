@@ -1,0 +1,21 @@
+{
+  "voor": ["jesse"],
+  "tafel": 3,
+  "vak": "Rekenen",
+  "titel": "Tafel van 3",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 3?", "tekst": "Doe eerst keer 2 en tel het getal er nog 1 keer bij. 4 × 3 is 4 × 2 = 8, en dan nog 4 erbij: 12."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 3 =", "antwoord": "3", "uitleg": "1 keer 3 is gewoon 3."},
+    {"vraag": "2 × 3 =", "antwoord": "6", "fout": ["3", "9", "8"], "uitleg": "2 × 2 = 4. Nog 2 erbij is 6."},
+    {"vraag": "3 × 3 =", "antwoord": "9", "uitleg": "3 × 2 = 6. Nog 3 erbij is 9."},
+    {"vraag": "4 × 3 =", "antwoord": "12", "fout": ["9", "15", "10"], "uitleg": "4 × 2 = 8. Nog 4 erbij is 12."},
+    {"vraag": "5 × 3 =", "antwoord": "15", "uitleg": "5 × 2 = 10. Nog 5 erbij is 15."},
+    {"vraag": "6 × 3 =", "antwoord": "18", "fout": ["15", "21", "20"], "uitleg": "6 × 2 = 12. Nog 6 erbij is 18."},
+    {"vraag": "7 × 3 =", "antwoord": "21", "uitleg": "7 × 2 = 14. Nog 7 erbij is 21."},
+    {"vraag": "8 × 3 =", "antwoord": "24", "fout": ["21", "27", "22"], "uitleg": "8 × 2 = 16. Nog 8 erbij is 24."},
+    {"vraag": "9 × 3 =", "antwoord": "27", "uitleg": "9 × 2 = 18. Nog 9 erbij is 27."},
+    {"vraag": "10 × 3 =", "antwoord": "30", "fout": ["27", "33", "32"], "uitleg": "Keer 10: zet een 0 achter de 3. Dat is 30."}
+  ]
+}

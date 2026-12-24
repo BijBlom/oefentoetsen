@@ -11,6 +11,7 @@ Statische GitHub-pagina zonder bouwstap. Elke toets is één bestand in `toetsen
 - Altijd: `voor` (lijst met kind-id's), `vak`, `titel`. Optioneel: `datum` (JJJJ-MM-DD).
 - Woordjes: `woorden` met `en`, `nl` en optioneel `ook_en` / `ook_nl` (lijst met andere goede antwoorden). `"typen": false` maakt alles meerkeuze.
 - Andere stof: `vragen` met `vraag`, `antwoord`, en optioneel `ook`, `fout` (maakt er meerkeuze van) en `uitleg`. Optioneel `uitleg` op toetsniveau: lijst met `titel` en `tekst`. Optioneel `opdracht`: zin die boven elke vraag staat.
+- Tafels: `"tafel": 6` zet de toets onder de knop Tafels, waar het kind ook meer tafels door elkaar kan kiezen (20 sommen).
 
 ## Nakijken
 - Engels hoeven de kinderen niet altijd te schrijven: om en om kiezen en typen. Wat er een beetje op lijkt telt als goed, met de juiste spelling erbij.

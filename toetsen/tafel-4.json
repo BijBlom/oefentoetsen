@@ -1,0 +1,21 @@
+{
+  "voor": ["jesse"],
+  "tafel": 4,
+  "vak": "Rekenen",
+  "titel": "Tafel van 4",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 4?", "tekst": "Verdubbel twee keer. 3 × 4 is 3 × 2 = 6, en dubbel is 12."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 4 =", "antwoord": "4", "uitleg": "1 keer 4 is gewoon 4."},
+    {"vraag": "2 × 4 =", "antwoord": "8", "fout": ["4", "12", "10"], "uitleg": "2 × 2 = 4. Het dubbele is 8."},
+    {"vraag": "3 × 4 =", "antwoord": "12", "uitleg": "3 × 2 = 6. Het dubbele is 12."},
+    {"vraag": "4 × 4 =", "antwoord": "16", "fout": ["12", "20", "14"], "uitleg": "4 × 2 = 8. Het dubbele is 16."},
+    {"vraag": "5 × 4 =", "antwoord": "20", "uitleg": "5 × 2 = 10. Het dubbele is 20."},
+    {"vraag": "6 × 4 =", "antwoord": "24", "fout": ["20", "28", "26"], "uitleg": "6 × 2 = 12. Het dubbele is 24."},
+    {"vraag": "7 × 4 =", "antwoord": "28", "uitleg": "7 × 2 = 14. Het dubbele is 28."},
+    {"vraag": "8 × 4 =", "antwoord": "32", "fout": ["28", "36", "30"], "uitleg": "8 × 2 = 16. Het dubbele is 32."},
+    {"vraag": "9 × 4 =", "antwoord": "36", "uitleg": "9 × 2 = 18. Het dubbele is 36."},
+    {"vraag": "10 × 4 =", "antwoord": "40", "fout": ["36", "44", "42"], "uitleg": "Keer 10: zet een 0 achter de 4. Dat is 40."}
+  ]
+}

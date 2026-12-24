@@ -1,0 +1,21 @@
+{
+  "voor": ["jesse"],
+  "tafel": 1,
+  "vak": "Rekenen",
+  "titel": "Tafel van 1",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 1?", "tekst": "1 keer een getal verandert niks. 7 × 1 is gewoon 7."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 1 =", "antwoord": "1", "uitleg": "Keer 1 verandert niks, dus het blijft 1."},
+    {"vraag": "2 × 1 =", "antwoord": "2", "fout": ["1", "3", "4"], "uitleg": "Keer 1 verandert niks, dus het blijft 2."},
+    {"vraag": "3 × 1 =", "antwoord": "3", "uitleg": "Keer 1 verandert niks, dus het blijft 3."},
+    {"vraag": "4 × 1 =", "antwoord": "4", "fout": ["3", "5", "2"], "uitleg": "Keer 1 verandert niks, dus het blijft 4."},
+    {"vraag": "5 × 1 =", "antwoord": "5", "uitleg": "Keer 1 verandert niks, dus het blijft 5."},
+    {"vraag": "6 × 1 =", "antwoord": "6", "fout": ["5", "7", "8"], "uitleg": "Keer 1 verandert niks, dus het blijft 6."},
+    {"vraag": "7 × 1 =", "antwoord": "7", "uitleg": "Keer 1 verandert niks, dus het blijft 7."},
+    {"vraag": "8 × 1 =", "antwoord": "8", "fout": ["7", "9", "6"], "uitleg": "Keer 1 verandert niks, dus het blijft 8."},
+    {"vraag": "9 × 1 =", "antwoord": "9", "uitleg": "Keer 1 verandert niks, dus het blijft 9."},
+    {"vraag": "10 × 1 =", "antwoord": "10", "fout": ["9", "11", "12"], "uitleg": "Keer 1 verandert niks, dus het blijft 10."}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "voor": ["jesse"],
+  "tafel": 2,
+  "vak": "Rekenen",
+  "titel": "Tafel van 2",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 2?", "tekst": "Keer 2 is hetzelfde als verdubbelen. 4 × 2 is 4 + 4 = 8."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 2 =", "antwoord": "2", "uitleg": "1 keer 2 is gewoon 2."},
+    {"vraag": "2 × 2 =", "antwoord": "4", "fout": ["2", "6", "5"], "uitleg": "Het dubbele van 2 is 4."},
+    {"vraag": "3 × 2 =", "antwoord": "6", "uitleg": "Het dubbele van 3 is 6."},
+    {"vraag": "4 × 2 =", "antwoord": "8", "fout": ["6", "10", "7"], "uitleg": "Het dubbele van 4 is 8."},
+    {"vraag": "5 × 2 =", "antwoord": "10", "uitleg": "Het dubbele van 5 is 10."},
+    {"vraag": "6 × 2 =", "antwoord": "12", "fout": ["10", "14", "13"], "uitleg": "Het dubbele van 6 is 12."},
+    {"vraag": "7 × 2 =", "antwoord": "14", "uitleg": "Het dubbele van 7 is 14."},
+    {"vraag": "8 × 2 =", "antwoord": "16", "fout": ["14", "18", "15"], "uitleg": "Het dubbele van 8 is 16."},
+    {"vraag": "9 × 2 =", "antwoord": "18", "uitleg": "Het dubbele van 9 is 18."},
+    {"vraag": "10 × 2 =", "antwoord": "20", "fout": ["18", "22", "21"], "uitleg": "Keer 10: zet een 0 achter de 2. Dat is 20."}
+  ]
+}
