@@ -53,12 +53,31 @@ function afstand(a, b) {
   }
   return rij[b.length];
 }
-// andere = antwoorden van andere vragen: "horse" is geen typefout van "house"
-function kijkNa(gegeven, goede, andere = []) {
-  const g = kaal(gegeven), ok = goede.map(kaal);
-  if (ok.includes(g)) return 'goed';
-  if (andere.map(kaal).includes(g)) return 'fout';
-  return ok.some(o => o.length >= 5 && !/\d/.test(o) && afstand(g, o) === 1) ? 'bijna' : 'fout';
+// Engels op z'n Nederlands geschreven: "sjiep" klinkt als "sheep", "dok" als "duck"
+const klank = s => s.replace(/sch|sh|sj/g, 'S').replace(/ck|c|q/g, 'k').replace(/ph|v/g, 'f').replace(/ee|ea|ie/g, 'i')
+  .replace(/oo|oe/g, 'u').replace(/ow|ou|au/g, 'W').replace(/(.)\1/g, '$1');
+const verschil = (a, b) => Math.min(afstand(a, b), afstand(klank(a), klank(b)));
+const hoofdletters = s => String(s).trim().replace(/^(the|a|an|to|de|het|een) (?=.)/i, '')
+  .split(/\s+/).map(w => (w[0] !== w[0].toLowerCase() ? 'H' : 'k')).join('');
+/* goed  = helemaal goed
+   lijkt = Engels dat erop lijkt: telt als goed, met de juiste spelling erbij
+   bijna = kleine spelfout in het Nederlands, of hoofdletter vergeten als die telt
+   v.andere = antwoorden van andere vragen: "house" is geen spelfout van "horse" */
+function kijkNa(gegeven, v) {
+  if (v.keuzes) return gegeven === v.antwoord ? 'goed' : 'fout';
+  const g = kaal(gegeven), ok = v.goede.map(kaal), andere = v.andere.map(kaal);
+  let oordeel = 'fout', bij = ok.indexOf(g);
+  if (bij >= 0) oordeel = 'goed';
+  else if (andere.includes(g)) return 'fout';
+  else if (v.taal === 'en') {
+    const d = ok.map(o => verschil(g, o)), kleinste = Math.min(...d);
+    bij = d.indexOf(kleinste);
+    const lengte = ok[bij].length;
+    if (lengte >= 3 && g.length >= 2 && kleinste <= Math.max(1, Math.round(lengte / 3)) &&
+      andere.every(a => verschil(g, a) > kleinste)) oordeel = 'lijkt';
+  } else if (ok.some(o => o.length >= 4 && !/\d/.test(o) && afstand(g, o) === 1)) return 'bijna';
+  if (oordeel !== 'fout' && v.hoofdletters && hoofdletters(gegeven) !== hoofdletters(v.goede[bij])) return 'bijna';
+  return oordeel;
 }
 
 /* ---------- vragen maken ---------- */
@@ -73,24 +92,26 @@ function woordVraag(toets, w, naar, typen) {
   return {
     bron: w, kop: naar === 'en' ? 'Hoe zeg je dit in het Engels?' : 'Wat betekent dit in het Nederlands?',
     vraag: w[van], antwoord: w[naar], goede, andere, engels: w.en, vraagIsEngels: van === 'en',
-    taal: naar, keuzes: typen ? null : schud([w[naar], ...schud(andere).slice(0, 3)])
+    taal: naar, hoofdletters: w.hoofdletters ?? toets.hoofdletters, keuzes: typen ? null : schud([w[naar], ...schud(andere).slice(0, 3)])
   };
 }
-function stofVraag(v) {
+function stofVraag(v, toets) {
   return {
     bron: v, vraag: v.vraag, antwoord: String(v.antwoord), goede: [v.antwoord, ...(v.ook || [])].map(String),
-    andere: [], uitleg: v.uitleg, taal: 'nl', keuzes: v.fout ? schud([v.antwoord, ...v.fout].map(String)) : null
+    andere: [], uitleg: v.uitleg, taal: 'nl', hoofdletters: v.hoofdletters ?? toets.hoofdletters, keuzes: v.fout ? schud([v.antwoord, ...v.fout].map(String)) : null
   };
 }
-const richting = () => (Math.random() < 0.5 ? 'en' : 'nl');
 function maakVragen(toets, stand, alleen) {
-  if (toets.vragen) return schud(alleen || toets.vragen).map(stofVraag);
+  if (toets.vragen) return schud(alleen || toets.vragen).map(v => stofVraag(v, toets));
   const woorden = alleen || toets.woorden, typen = toets.typen !== false;
-  if (stand === 'toets') return schud(woorden).map(w => woordVraag(toets, w, richting(), typen));
-  return [
-    ...schud(woorden).map(w => woordVraag(toets, w, 'nl', false)),
-    ...schud(woorden).map(w => woordVraag(toets, w, 'en', typen))
-  ];
+  // Nederlands wordt getypt. Engels is om en om kiezen en typen.
+  const naarEngels = schud(woorden).map((w, i) => woordVraag(toets, w, 'en', typen && i % 2 === 1));
+  const naarNederlands = schud(woorden).map(w => woordVraag(toets, w, 'nl', typen));
+  if (stand === 'toets') {
+    const helft = new Set(naarEngels.slice(0, Math.ceil(woorden.length / 2)).map(v => v.bron));
+    return schud([...naarEngels.filter(v => helft.has(v.bron)), ...naarNederlands.filter(v => !helft.has(v.bron))]);
+  }
+  return [...naarEngels.sort((a, b) => !a.keuzes - !b.keuzes), ...naarNederlands];
 }
 
 /* ---------- schermen ---------- */
@@ -136,6 +157,9 @@ function kies(kind, t) {
     stand('leren', '1. Leren', 'Bekijk de kaartjes en draai ze om.'),
     stand('oefenen', '2. Oefenen', 'Je ziet meteen of het goed is. Foute vragen komen terug.'),
     stand('toets', '3. Toets', 'Alles door elkaar, net als op school. Je score zie je aan het eind.'),
+    t.woorden && (Herkenning
+      ? stand('zeggen', 'Zeggen', 'Je ziet een Nederlands woord en zegt het in het Engels.')
+      : el('p', { class: 'stil' }, 'Woorden zeggen kan niet in deze browser. Probeer Chrome of Safari.')),
     score && el('p', {}, `Je beste toets: ${score.beste}% goed `, sterren(aantalSterren(kind, t))));
 }
 function leren(kind, t) {
@@ -161,15 +185,17 @@ function leren(kind, t) {
   teken();
 }
 
-const TEKENS = { goed: 'M8 40C2 20 20 6 26 18S18 46 12 34 30 14 46 6', fout: 'M10 10L42 42M42 10L10 42', bijna: 'M8 30C16 16 24 16 28 26S40 36 46 20' };
+const KRUL = 'M8 40C2 20 20 6 26 18S18 46 12 34 30 14 46 6';
+const TEKENS = { goed: KRUL, lijkt: KRUL, fout: 'M10 10L42 42M42 10L10 42', bijna: 'M8 30C16 16 24 16 28 26S40 36 46 20' };
+const telt = oordeel => oordeel === 'goed' || oordeel === 'lijkt';
 function nakijk(oordeel, v) {
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), pad = document.createElementNS(ns, 'path');
   svg.setAttribute('viewBox', '0 0 52 52'); svg.setAttribute('aria-hidden', 'true');
   pad.setAttribute('d', TEKENS[oordeel]); svg.append(pad);
-  return el('div', { class: 'nakijk is-' + oordeel, role: 'status' }, svg, el('div', {},
-    el('b', {}, { goed: 'Goed!', bijna: 'Bijna goed, let op de spelling', fout: 'Nog niet goed' }[oordeel]),
-    oordeel !== 'goed' && el('p', {}, 'Het goede antwoord is: ', el('strong', {}, v.antwoord)),
-    oordeel !== 'goed' && v.uitleg && el('p', {}, v.uitleg)));
+  return el('div', { class: 'nakijk is-' + (oordeel === 'lijkt' ? 'goed' : oordeel), role: 'status' }, svg, el('div', {},
+    el('b', {}, { goed: 'Goed!', lijkt: 'Goed!', bijna: v.hoofdletters ? 'Bijna goed, let op spelling en hoofdletters' : 'Bijna goed, let op de spelling', fout: 'Nog niet goed' }[oordeel]),
+    oordeel !== 'goed' && el('p', {}, oordeel === 'lijkt' ? 'Je schrijft het zo: ' : 'Het goede antwoord is: ', el('strong', {}, v.antwoord)),
+    !telt(oordeel) && v.uitleg && el('p', {}, v.uitleg)));
 }
 // Eén vraag tekenen. klaar(gegeven) wordt één keer aangeroepen.
 function vraagBlad(v, klaar) {
@@ -191,7 +217,8 @@ function vraagBlad(v, klaar) {
       veld.disabled = true; knop.remove(); klaar(veld.value.trim(), invoer);
     } }, veld, knop);
   }
-  return el('section', { class: 'blad' }, v.kop && el('p', { class: 'stil' }, v.kop), el('p', { class: 'vraag' }, v.vraag), invoer);
+  return el('section', { class: 'blad' }, v.kop && el('p', { class: 'stil' }, v.kop), el('p', { class: 'vraag' }, v.vraag),
+    v.hoofdletters && !v.keuzes && el('p', { class: 'stil' }, 'Let op: hoofdletters tellen mee.'), invoer);
 }
 const balk = (n, van) => el('div', { class: 'balk', role: 'progressbar', 'aria-label': 'Voortgang', 'aria-valuemin': 0, 'aria-valuemax': van, 'aria-valuenow': n },
   el('i', { style: `width:${100 * n / van}%` }));
@@ -211,8 +238,8 @@ function oefenen(kind, t) {
     }
     const v = rij.shift();
     const blad = vraagBlad(v, (gegeven, invoer) => {
-      const oordeel = v.keuzes ? (gegeven === v.antwoord ? 'goed' : 'fout') : kijkNa(gegeven, v.goede, v.andere);
-      if (oordeel !== 'goed') rij.splice(Math.min(3, rij.length), 0, v.keuzes ? { ...v, keuzes: schud(v.keuzes) } : v);
+      const oordeel = kijkNa(gegeven, v);
+      if (!telt(oordeel)) rij.splice(Math.min(3, rij.length), 0, v.keuzes ? { ...v, keuzes: schud(v.keuzes) } : v);
       if (v.keuzes) for (const b of invoer.children) {
         if (b.textContent === v.antwoord) b.classList.add('goed');
         else if (b.textContent === gegeven) b.classList.add('fout');
@@ -227,6 +254,81 @@ function oefenen(kind, t) {
   };
   volgende();
 }
+/* ---------- zeggen: spraakherkenning van de browser, telt niet mee voor de sterren ---------- */
+const Herkenning = window.SpeechRecognition || window.webkitSpeechRecognition;
+let luisteraar;
+const GETALLEN = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+// gehoord = wat de browser denkt te horen, beste gok eerst. "it's a carrot" mag ook.
+function gezegdGoed(gehoord, v) {
+  return gehoord.some(zin => {
+    const tekst = kaal(zin).replace(/\b\d+\b/g, n => GETALLEN[n] || n);
+    return v.goede.some(g => ` ${tekst} `.includes(` ${kaal(g)} `)) || telt(kijkNa(tekst, { ...v, hoofdletters: false }));
+  });
+}
+const SPRAAKFOUT = {
+  'not-allowed': 'De microfoon staat uit. Vraag papa of mama om hem aan te zetten voor deze pagina.',
+  'service-not-allowed': 'Praten werkt hier niet. Open de pagina gewoon in Chrome of Safari.',
+  'audio-capture': 'Ik kan geen microfoon vinden.',
+  network: 'Praten werkt alleen met internet.'
+};
+function zeggen(kind, t) {
+  const uit = terug(`#${kind.id}/${t.id}`, 'Stoppen');
+  if (!t.woorden || !Herkenning) return kies(kind, t);
+  const rij = schud(t.woorden).map(w => woordVraag(t, w, 'en', true)), totaal = rij.length;
+  let klaar = 0, gelukt = 0;
+  const volgende = () => {
+    if (!rij.length) {
+      toon(uit, el('section', { class: 'blad' }, el('h1', {}, 'Goed gepraat!'),
+        el('p', {}, `Je hebt ${gelukt} van de ${totaal} woorden goed gezegd.`),
+        el('div', { class: 'rij' }, el('button', { class: 'knop vol', type: 'button', onclick: () => zeggen(kind, t) }, 'Nog een keer'),
+          el('a', { class: 'knop', href: `#${kind.id}/${t.id}` }, 'Iets anders doen'))));
+      return app.focus();
+    }
+    const v = rij.shift();
+    let pogingen = 0;
+    const melding = el('div', { role: 'status' });
+    const af = goed => {
+      if (goed) gelukt++;
+      // één keer terug laten komen, want de browser verstaat ook wel eens iets verkeerd
+      if (!goed && !v.terug) rij.splice(Math.min(3, rij.length), 0, { ...v, terug: true }); else klaar++;
+      const verder = el('button', { class: 'knop vol', type: 'button', onclick: volgende }, 'Volgende');
+      melding.replaceChildren(goed ? nakijk('goed', v) : el('p', {}, 'Luister en zeg het na: '), el('p', { class: 'vraag', lang: 'en' }, v.antwoord));
+      knoppen.replaceChildren(...[verder, luister(v.engels)].filter(Boolean));
+      app.querySelector('.balk').replaceWith(balk(klaar, totaal));
+      verder.focus();
+    };
+    const praat = el('button', { class: 'knop vol', type: 'button', onclick: () => {
+      if (kanSpreken) speechSynthesis.cancel();
+      const h = luisteraar = new Herkenning();
+      h.lang = 'en-GB'; h.maxAlternatives = 5; h.interimResults = false;
+      let klaarMetLuisteren = false;
+      const stop = (tekst, telMee) => {
+        if (klaarMetLuisteren || luisteraar !== h) return;
+        klaarMetLuisteren = true; luisteraar = null;
+        praat.disabled = false; praat.textContent = 'Zeg het nog eens';
+        if (telMee && ++pogingen >= 3) return af(false);
+        melding.replaceChildren(el('p', {}, tekst));
+      };
+      h.onresult = e => {
+        const gehoord = [...e.results[0]].map(a => a.transcript);
+        if (gezegdGoed(gehoord, v)) { if (luisteraar === h && !klaarMetLuisteren) { klaarMetLuisteren = true; luisteraar = null; af(true); } }
+        else stop(`Ik hoorde: "${gehoord[0].trim()}". Probeer het nog eens.`, true);
+      };
+      h.onerror = e => stop(SPRAAKFOUT[e.error] || 'Ik hoorde niks. Praat iets harder.', false);
+      h.onend = () => stop('Ik hoorde niks. Praat iets harder.', false);
+      praat.disabled = true; praat.textContent = 'Ik luister…'; melding.replaceChildren();
+      try { h.start(); } catch { stop('Praten lukt nu niet. Probeer het nog eens.', false); }
+    } }, 'Zeg het');
+    const knoppen = el('div', { class: 'rij' }, praat,
+      el('button', { class: 'knop', type: 'button', onclick: () => { stopLuisteren(); af(false); } }, 'Weet ik niet'));
+    toon(uit, balk(klaar, totaal), el('section', { class: 'blad' },
+      el('p', { class: 'stil' }, 'Zeg dit in het Engels'), el('p', { class: 'vraag' }, v.vraag), melding, knoppen));
+    praat.focus({ preventScroll: true });
+  };
+  volgende();
+}
+function stopLuisteren() { const h = luisteraar; luisteraar = null; h?.abort(); }
+
 function doeToets(kind, t) {
   const vragen = maakVragen(t, 'toets'), uitslag = [];
   const volgende = () => {
@@ -235,7 +337,7 @@ function doeToets(kind, t) {
     const v = vragen[n];
     toon(terug(`#${kind.id}/${t.id}`, 'Stoppen'), el('p', { class: 'stil' }, `Vraag ${n + 1} van ${vragen.length}`), balk(n, vragen.length),
       vraagBlad(v, gegeven => {
-        uitslag.push({ v, gegeven, oordeel: v.keuzes ? (gegeven === v.antwoord ? 'goed' : 'fout') : kijkNa(gegeven, v.goede, v.andere) });
+        uitslag.push({ v, gegeven, oordeel: kijkNa(gegeven, v) });
         volgende();
       }));
     focusVeld();
@@ -243,9 +345,9 @@ function doeToets(kind, t) {
   volgende();
 }
 function resultaat(kind, t, uitslag) {
-  const punten = uitslag.reduce((s, u) => s + { goed: 1, bijna: 0.5, fout: 0 }[u.oordeel], 0);
+  const punten = uitslag.reduce((s, u) => s + { goed: 1, lijkt: 1, bijna: 0.5, fout: 0 }[u.oordeel], 0);
   const procent = Math.round(100 * punten / uitslag.length);
-  const mis = uitslag.filter(u => u.oordeel !== 'goed');
+  const mis = uitslag.filter(u => !telt(u.oordeel)), lijkt = uitslag.filter(u => u.oordeel === 'lijkt');
   bewaar(sleutel(kind, t), { beste: Math.max(procent, lees(sleutel(kind, t))?.beste ?? 0) });
   toon(terug(`#${kind.id}/${t.id}`, 'Terug'), el('section', { class: 'blad' },
     el('h1', {}, procent >= 90 ? 'Supergoed gedaan!' : procent >= 55 ? 'Goed bezig!' : 'Nog even oefenen, dan lukt het!'),
@@ -253,6 +355,8 @@ function resultaat(kind, t, uitslag) {
     mis.length > 0 && [el('h2', {}, 'Kijk hier nog eens naar'), el('ul', { class: 'fouten' }, mis.map(u => el('li', {},
       el('strong', {}, u.v.vraag), el('br'), 'Jij: ', el('s', {}, u.gegeven), el('br'), 'Goed: ', el('strong', {}, u.v.antwoord),
       u.oordeel === 'bijna' && ' (bijna, half punt)', u.v.uitleg && el('p', { class: 'stil' }, u.v.uitleg))))],
+    lijkt.length > 0 && [el('h2', {}, 'Goed gerekend, zo schrijf je het'), el('ul', { class: 'fouten' }, lijkt.map(u => el('li', {},
+      `Jij: ${u.gegeven}`, el('br'), 'Zo: ', el('strong', {}, u.v.antwoord))))],
     el('div', { class: 'rij' },
       mis.length > 0 && el('button', { class: 'knop vol', type: 'button', onclick: () => {
         herkansing = [...new Set(mis.map(u => u.v.bron))];
@@ -265,6 +369,7 @@ function resultaat(kind, t, uitslag) {
 /* ---------- navigatie ---------- */
 function route() {
   if (kanSpreken) speechSynthesis.cancel();
+  stopLuisteren();
   const [k, id, stand] = location.hash.slice(1).split('/');
   const kind = data.kinderen.find(x => x.id === k);
   document.body.dataset.kleur = kind?.kleur || '';
@@ -273,7 +378,7 @@ function route() {
   if (!kind) return start();
   const t = data.toetsen.find(x => x.id === id && x.voor.includes(k));
   if (!t) return overzicht(kind);
-  ({ leren, oefenen, toets: doeToets }[stand] || kies)(kind, t);
+  ({ leren, oefenen, zeggen, toets: doeToets }[stand] || kies)(kind, t);
 }
 async function haal(pad) {
   const r = await fetch(pad, { cache: 'no-cache' });

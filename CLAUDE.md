@@ -12,6 +12,12 @@ Statische GitHub-pagina zonder bouwstap. Elke toets is één bestand in `toetsen
 - Woordjes: `woorden` met `en`, `nl` en optioneel `ook_en` / `ook_nl` (lijst met andere goede antwoorden). `"typen": false` maakt alles meerkeuze.
 - Andere stof: `vragen` met `vraag`, `antwoord`, en optioneel `ook`, `fout` (maakt er meerkeuze van) en `uitleg`. Optioneel `uitleg` op toetsniveau: lijst met `titel` en `tekst`.
 
+## Nakijken
+- Engels hoeven de kinderen niet altijd te schrijven: om en om kiezen en typen. Wat er een beetje op lijkt telt als goed, met de juiste spelling erbij.
+- Nederlands typen ze wel, en dat moet goed gespeld zijn. Een kleine spelfout is een half punt.
+- Zeggen (Engelse woorden uitspreken) gebruikt de spraakherkenning van de browser en telt niet mee voor de sterren.
+- Hoofdletters tellen niet mee, behalve met `"hoofdletters": true` op de toets of op één woord of vraag.
+
 ## Afspraken
 - De pagina is openbaar: alleen voornamen, geen achternaam, school of groep. Geen foto's van lesmateriaal in de repo.
 - Neem opgaven uit lesmethodes niet letterlijk over. Maak nieuwe vragen over dezelfde stof.
