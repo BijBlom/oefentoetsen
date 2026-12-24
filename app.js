@@ -339,7 +339,11 @@ function zeggen(kind, t) {
       };
       h.onend = einde;
       // sommige browsers (vooral op iPad en iPhone) stoppen niet uit zichzelf
-      klok = setTimeout(einde, 7000);
+      // 1 woord: 4 seconden, elk extra woord 1 seconde erbij. Telt pas als de microfoon echt open is,
+      // zodat de vraag om toestemming geen tijd kost.
+      const luistertijd = 3000 + 1000 * kaal(v.antwoord).split(' ').length;
+      klok = setTimeout(einde, 20000);
+      h.onstart = () => { clearTimeout(klok); if (bezig()) klok = setTimeout(einde, luistertijd); };
       praat.disabled = true; praat.textContent = 'Zeg het nu…'; melding.replaceChildren();
       try { h.start(); } catch { naarZelf(SPRAAKFOUT['service-not-allowed']); }
     };
