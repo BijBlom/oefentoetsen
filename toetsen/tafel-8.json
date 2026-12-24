@@ -1,0 +1,20 @@
+{
+  "voor": ["jesse"],
+  "vak": "Rekenen",
+  "titel": "Tafel van 8",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 8?", "tekst": "Doe eerst keer 4 en verdubbel het antwoord. 3 × 8 is 3 × 4 = 12, en dubbel is 24."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 8 =", "antwoord": "8", "uitleg": "1 keer 8 is gewoon 8."},
+    {"vraag": "2 × 8 =", "antwoord": "16", "fout": ["8", "24", "18"], "uitleg": "2 × 4 = 8. Het dubbele is 16."},
+    {"vraag": "3 × 8 =", "antwoord": "24", "uitleg": "3 × 4 = 12. Het dubbele is 24."},
+    {"vraag": "4 × 8 =", "antwoord": "32", "fout": ["24", "40", "30"], "uitleg": "4 × 4 = 16. Het dubbele is 32."},
+    {"vraag": "5 × 8 =", "antwoord": "40", "uitleg": "5 × 4 = 20. Het dubbele is 40."},
+    {"vraag": "6 × 8 =", "antwoord": "48", "fout": ["40", "56", "50"], "uitleg": "6 × 4 = 24. Het dubbele is 48."},
+    {"vraag": "7 × 8 =", "antwoord": "56", "uitleg": "7 × 4 = 28. Het dubbele is 56."},
+    {"vraag": "8 × 8 =", "antwoord": "64", "fout": ["56", "72", "62"], "uitleg": "8 × 4 = 32. Het dubbele is 64."},
+    {"vraag": "9 × 8 =", "antwoord": "72", "uitleg": "9 × 4 = 36. Het dubbele is 72."},
+    {"vraag": "10 × 8 =", "antwoord": "80", "fout": ["72", "88", "82"], "uitleg": "Keer 10: zet een 0 achter de 8. Dat is 80."}
+  ]
+}

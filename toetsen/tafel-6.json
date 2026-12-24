@@ -1,0 +1,20 @@
+{
+  "voor": ["jesse"],
+  "vak": "Rekenen",
+  "titel": "Tafel van 6",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 6?", "tekst": "Doe eerst keer 5 en tel het getal er nog 1 keer bij. 4 × 6 is 4 × 5 = 20, en dan nog 4 erbij: 24."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 6 =", "antwoord": "6", "uitleg": "1 keer 6 is gewoon 6."},
+    {"vraag": "2 × 6 =", "antwoord": "12", "fout": ["6", "18", "14"], "uitleg": "2 × 5 = 10. Nog 2 erbij is 12."},
+    {"vraag": "3 × 6 =", "antwoord": "18", "uitleg": "3 × 5 = 15. Nog 3 erbij is 18."},
+    {"vraag": "4 × 6 =", "antwoord": "24", "fout": ["18", "30", "22"], "uitleg": "4 × 5 = 20. Nog 4 erbij is 24."},
+    {"vraag": "5 × 6 =", "antwoord": "30", "uitleg": "5 × 5 = 25. Nog 5 erbij is 30."},
+    {"vraag": "6 × 6 =", "antwoord": "36", "fout": ["30", "42", "38"], "uitleg": "6 × 5 = 30. Nog 6 erbij is 36."},
+    {"vraag": "7 × 6 =", "antwoord": "42", "uitleg": "7 × 5 = 35. Nog 7 erbij is 42."},
+    {"vraag": "8 × 6 =", "antwoord": "48", "fout": ["42", "54", "46"], "uitleg": "8 × 5 = 40. Nog 8 erbij is 48."},
+    {"vraag": "9 × 6 =", "antwoord": "54", "uitleg": "9 × 5 = 45. Nog 9 erbij is 54."},
+    {"vraag": "10 × 6 =", "antwoord": "60", "fout": ["54", "66", "62"], "uitleg": "Keer 10: zet een 0 achter de 6. Dat is 60."}
+  ]
+}

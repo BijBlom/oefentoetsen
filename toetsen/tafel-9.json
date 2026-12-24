@@ -1,0 +1,20 @@
+{
+  "voor": ["jesse"],
+  "vak": "Rekenen",
+  "titel": "Tafel van 9",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 9?", "tekst": "Doe eerst keer 10 en haal het getal er 1 keer af. 4 × 9 is 4 × 10 = 40, en dan 4 eraf: 36."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 9 =", "antwoord": "9", "uitleg": "1 keer 9 is gewoon 9."},
+    {"vraag": "2 × 9 =", "antwoord": "18", "fout": ["9", "27", "20"], "uitleg": "2 × 10 = 20. Haal er 2 af, dat is 18."},
+    {"vraag": "3 × 9 =", "antwoord": "27", "uitleg": "3 × 10 = 30. Haal er 3 af, dat is 27."},
+    {"vraag": "4 × 9 =", "antwoord": "36", "fout": ["27", "45", "34"], "uitleg": "4 × 10 = 40. Haal er 4 af, dat is 36."},
+    {"vraag": "5 × 9 =", "antwoord": "45", "uitleg": "5 × 10 = 50. Haal er 5 af, dat is 45."},
+    {"vraag": "6 × 9 =", "antwoord": "54", "fout": ["45", "63", "56"], "uitleg": "6 × 10 = 60. Haal er 6 af, dat is 54."},
+    {"vraag": "7 × 9 =", "antwoord": "63", "uitleg": "7 × 10 = 70. Haal er 7 af, dat is 63."},
+    {"vraag": "8 × 9 =", "antwoord": "72", "fout": ["63", "81", "70"], "uitleg": "8 × 10 = 80. Haal er 8 af, dat is 72."},
+    {"vraag": "9 × 9 =", "antwoord": "81", "uitleg": "9 × 10 = 90. Haal er 9 af, dat is 81."},
+    {"vraag": "10 × 9 =", "antwoord": "90", "fout": ["81", "99", "92"], "uitleg": "Keer 10: zet een 0 achter de 9. Dat is 90."}
+  ]
+}

@@ -3,5 +3,5 @@
     { "id": "jesse", "naam": "Jesse", "kleur": "groen" },
     { "id": "nora", "naam": "Nora", "kleur": "paars" }
   ],
-  "toetsen": ["voorbeeld-dieren", "voorbeeld-tafel-5"]
+  "toetsen": ["voorbeeld-dieren", "voorbeeld-tafel-5", "tafel-6", "tafel-7", "tafel-8", "tafel-9"]
 }

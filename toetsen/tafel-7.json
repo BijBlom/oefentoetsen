@@ -1,0 +1,20 @@
+{
+  "voor": ["jesse"],
+  "vak": "Rekenen",
+  "titel": "Tafel van 7",
+  "uitleg": [
+    {"titel": "Hoe werkt de tafel van 7?", "tekst": "Splits de 7 in 5 en 2. 4 × 7 is 4 × 5 = 20 en 4 × 2 = 8. Samen is dat 28."}
+  ],
+  "vragen": [
+    {"vraag": "1 × 7 =", "antwoord": "7", "uitleg": "1 keer 7 is gewoon 7."},
+    {"vraag": "2 × 7 =", "antwoord": "14", "fout": ["7", "21", "16"], "uitleg": "2 × 5 = 10 en 2 × 2 = 4. Samen is dat 14."},
+    {"vraag": "3 × 7 =", "antwoord": "21", "uitleg": "3 × 5 = 15 en 3 × 2 = 6. Samen is dat 21."},
+    {"vraag": "4 × 7 =", "antwoord": "28", "fout": ["21", "35", "26"], "uitleg": "4 × 5 = 20 en 4 × 2 = 8. Samen is dat 28."},
+    {"vraag": "5 × 7 =", "antwoord": "35", "uitleg": "5 × 5 = 25 en 5 × 2 = 10. Samen is dat 35."},
+    {"vraag": "6 × 7 =", "antwoord": "42", "fout": ["35", "49", "44"], "uitleg": "6 × 5 = 30 en 6 × 2 = 12. Samen is dat 42."},
+    {"vraag": "7 × 7 =", "antwoord": "49", "uitleg": "7 × 5 = 35 en 7 × 2 = 14. Samen is dat 49."},
+    {"vraag": "8 × 7 =", "antwoord": "56", "fout": ["49", "63", "54"], "uitleg": "8 × 5 = 40 en 8 × 2 = 16. Samen is dat 56."},
+    {"vraag": "9 × 7 =", "antwoord": "63", "uitleg": "9 × 5 = 45 en 9 × 2 = 18. Samen is dat 63."},
+    {"vraag": "10 × 7 =", "antwoord": "70", "fout": ["63", "77", "72"], "uitleg": "Keer 10: zet een 0 achter de 7. Dat is 70."}
+  ]
+}
