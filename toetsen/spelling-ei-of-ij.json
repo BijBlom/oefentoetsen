@@ -1,0 +1,26 @@
+{
+  "voor": ["nora"],
+  "vak": "Nederlands",
+  "titel": "ei of ij",
+  "opdracht": "Kies de goede letters.",
+  "uitleg": [
+    {"titel": "Weetwoorden", "tekst": "Je hoort geen verschil tussen ei en ij. Je moet de woorden onthouden."},
+    {"titel": "Tip", "tekst": "Maak er een zin van: de kleine geit staat op het plein bij de trein. Allemaal met ei."}
+  ],
+  "vragen": [
+    {"vraag": "De tr_n rijdt weg.", "antwoord": "ei", "fout": ["ij"], "heel": "trein", "uitleg": "Je schrijft trein met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Een muis is heel kl_n.", "antwoord": "ei", "fout": ["ij"], "heel": "klein", "uitleg": "Je schrijft klein met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "De g_t eet gras.", "antwoord": "ei", "fout": ["ij"], "heel": "geit", "uitleg": "Je schrijft geit met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Wij spelen op het pl_n.", "antwoord": "ei", "fout": ["ij"], "heel": "plein", "uitleg": "Je schrijft plein met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "De koning woont in een pal_s.", "antwoord": "ei", "fout": ["ij"], "heel": "paleis", "uitleg": "Je schrijft paleis met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "De boot vaart naar het _land.", "antwoord": "ei", "fout": ["ij"], "heel": "eiland", "uitleg": "Je schrijft eiland met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Dit is het _nde van het boek.", "antwoord": "ei", "fout": ["ij"], "heel": "einde", "uitleg": "Je schrijft einde met ei. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Ik lust graag _s.", "antwoord": "ij", "fout": ["ei"], "heel": "ijs", "uitleg": "Je schrijft ijs met ij. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Het is t_d om te gaan.", "antwoord": "ij", "fout": ["ei"], "heel": "tijd", "uitleg": "Je schrijft tijd met ij. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Zij wint de eerste pr_s.", "antwoord": "ij", "fout": ["ei"], "heel": "prijs", "uitleg": "Je schrijft prijs met ij. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Ik kan mijn naam schr_ven.", "antwoord": "ij", "fout": ["ei"], "heel": "schrijven", "uitleg": "Je schrijft schrijven met ij. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "We k_ken naar een film.", "antwoord": "ij", "fout": ["ei"], "heel": "kijken", "uitleg": "Je schrijft kijken met ij. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Het kon_n eet een wortel.", "antwoord": "ij", "fout": ["ei"], "heel": "konijn", "uitleg": "Je schrijft konijn met ij. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Mama kan goed autor_den.", "antwoord": "ij", "fout": ["ei"], "heel": "autorijden", "uitleg": "Je schrijft autorijden met ij. Dit is een weetwoord, dat moet je onthouden."}
+  ]
+}

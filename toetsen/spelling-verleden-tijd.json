@@ -1,9 +1,8 @@
 {
   "voor": ["nora"],
-  "vak": "Spelling",
-  "titel": "Werkwoorden in de verleden tijd",
-  "opdracht": "Vul het werkwoord in. Het is al gebeurd.",
-  "precies": true,
+  "vak": "Nederlands",
+  "titel": "Werkwoorden: verleden tijd",
+  "opdracht": "Kies het goede woord. Het is al gebeurd.",
   "uitleg": [
     {"titel": "Met te of met de?", "tekst": "Haal -en van het werkwoord af. Zit de laatste letter in 't kofschip (t, k, f, s, ch, p)? Dan -te. Anders -de."},
     {"titel": "Eén of meer?", "tekst": "Eén persoon: werkte of speelde. Meer personen: werkten of speelden."},
@@ -13,17 +12,17 @@
   "vragen": [
     {"vraag": "Gisteren ___ ik lang op de bus. (wachten)", "antwoord": "wachtte", "fout": ["wachte", "wachten"], "uitleg": "De ik-vorm is wacht. Daar komt -te bij: wacht + te = wachtte."},
     {"vraag": "Gisteren ___ wij lang op de bus. (wachten)", "antwoord": "wachtten", "fout": ["wachten", "wachtte"], "uitleg": "Wacht + ten = wachtten. Wij is meer dan één, dus met een n."},
-    {"vraag": "Hij ___ met de bal. (spelen)", "antwoord": "speelde", "uitleg": "Spelen: haal -en eraf. De laatste letter is een l. Die zit niet in 't kofschip, dus -de."},
-    {"vraag": "De kinderen ___ buiten. (spelen)", "antwoord": "speelden", "uitleg": "Spelen: haal -en eraf. De laatste letter is een l. Die zit niet in 't kofschip, dus -den."},
-    {"vraag": "Mama ___ gisteren soep. (koken)", "antwoord": "kookte", "uitleg": "Koken: haal -en eraf. De laatste letter is een k. Die zit wel in 't kofschip, dus -te."},
+    {"vraag": "Hij ___ met de bal. (spelen)", "antwoord": "speelde", "fout": ["speelte", "speelden"], "uitleg": "Spelen: haal -en eraf. De laatste letter is een l. Die zit niet in 't kofschip, dus -de."},
+    {"vraag": "De kinderen ___ buiten. (spelen)", "antwoord": "speelden", "fout": ["speelde", "speelten"], "uitleg": "Spelen: haal -en eraf. De laatste letter is een l. Die zit niet in 't kofschip, dus -den."},
+    {"vraag": "Mama ___ gisteren soep. (koken)", "antwoord": "kookte", "fout": ["kookde", "kookten"], "uitleg": "Koken: haal -en eraf. De laatste letter is een k. Die zit wel in 't kofschip, dus -te."},
     {"vraag": "Het vuur ___ de hele nacht. (branden)", "antwoord": "brandde", "fout": ["brande", "brandte"], "uitleg": "De ik-vorm is brand. Daar komt -de bij: brand + de = brandde."},
-    {"vraag": "Wij ___ de hele dag hard. (werken)", "antwoord": "werkten", "uitleg": "Werken: haal -en eraf. De laatste letter is een k. Die zit wel in 't kofschip, dus -ten."},
+    {"vraag": "Wij ___ de hele dag hard. (werken)", "antwoord": "werkten", "fout": ["werkden", "werkte"], "uitleg": "Werken: haal -en eraf. De laatste letter is een k. Die zit wel in 't kofschip, dus -ten."},
     {"vraag": "Oom Piet ___ de deur rood. (verven)", "antwoord": "verfde", "fout": ["verfte", "vervde"], "uitleg": "Verven: haal -en eraf, dan hou je verv over. De v zit niet in 't kofschip, dus -de. Je schrijft verfde."},
     {"vraag": "Wij ___ met de trein. (reizen)", "antwoord": "reisden", "fout": ["reisten", "reizden"], "uitleg": "Reizen: haal -en eraf, dan hou je reiz over. De z zit niet in 't kofschip, dus -den. Je schrijft reisden."},
-    {"vraag": "De hond ___ naar huis. (rennen)", "antwoord": "rende", "uitleg": "Rennen: haal -en eraf. De laatste letter is een n. Die zit niet in 't kofschip, dus -de."},
+    {"vraag": "De hond ___ naar huis. (rennen)", "antwoord": "rende", "fout": ["rente", "rennde"], "uitleg": "Rennen: haal -en eraf. De laatste letter is een n. Die zit niet in 't kofschip, dus -de."},
     {"vraag": "De juf ___ mijn vraag. (beantwoorden)", "antwoord": "beantwoordde", "fout": ["beantwoorde", "beantwoordte"], "uitleg": "De ik-vorm is beantwoord. Daar komt -de bij, dus twee keer een d."},
-    {"vraag": "Hij ___ gisteren naar school. (lopen)", "antwoord": "liep", "uitleg": "Dit werkwoord verandert van klank. Dat moet je onthouden."},
+    {"vraag": "Hij ___ gisteren naar school. (lopen)", "antwoord": "liep", "fout": ["loopte", "liepte"], "uitleg": "Dit werkwoord verandert van klank. Dat moet je onthouden."},
     {"vraag": "Mijn broer ___ vorige week ziek. (worden)", "antwoord": "werd", "fout": ["werdt", "wert"], "uitleg": "Dit werkwoord verandert van klank. Dat moet je onthouden. Ik werd, wij werden, dus met een d."},
-    {"vraag": "Ik ___ een munt op straat. (vinden)", "antwoord": "vond", "uitleg": "Dit werkwoord verandert van klank. Dat moet je onthouden. Ik vond, wij vonden, dus met een d."}
+    {"vraag": "Ik ___ een munt op straat. (vinden)", "antwoord": "vond", "fout": ["vondt", "vont"], "uitleg": "Dit werkwoord verandert van klank. Dat moet je onthouden. Ik vond, wij vonden, dus met een d."}
   ]
 }

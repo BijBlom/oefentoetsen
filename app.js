@@ -96,13 +96,12 @@ function woordVraag(toets, w, naar, typen) {
     taal: naar, hoofdletters: w.hoofdletters ?? toets.hoofdletters, keuzes: typen ? null : schud([w[naar], ...schud(andere).slice(0, 3)])
   };
 }
-// losse letters (d of t) staan altijd op dezelfde plek, andere keuzes door elkaar
-const letters = keuzes => keuzes.every(k => k.length === 1 && /[a-z]/.test(k));
-const legNeer = keuzes => (letters(keuzes) ? [...keuzes].sort() : schud(keuzes));
+// vragen met een los stukje woord (d of t, ei of ij) hebben "heel": die knoppen staan altijd op dezelfde plek
+const legNeer = (keuzes, vast) => (vast ? [...keuzes].sort() : schud(keuzes));
 function stofVraag(v, toets) {
   return {
     bron: v, kop: toets.opdracht, precies: toets.precies, vraag: v.vraag, antwoord: String(v.antwoord), goede: [v.antwoord, ...(v.ook || [])].map(String),
-    andere: [], uitleg: v.uitleg, taal: 'nl', hoofdletters: v.hoofdletters ?? toets.hoofdletters, heel: v.heel, keuzes: v.fout ? legNeer([v.antwoord, ...v.fout].map(String)) : null
+    andere: [], uitleg: v.uitleg, taal: 'nl', hoofdletters: v.hoofdletters ?? toets.hoofdletters, heel: v.heel, keuzes: v.fout ? legNeer([v.antwoord, ...v.fout].map(String), v.heel) : null
   };
 }
 // 20 sommen, eerlijk verdeeld over de gekozen tafels (bij één tafel zijn het er 10)
@@ -146,22 +145,39 @@ function start() {
     el('div', { class: 'schriften' }, data.kinderen.map(k =>
       el('a', { class: 'schrift', href: '#' + k.id, 'data-kleur': k.kleur }, el('span', {}, k.naam)))));
 }
-function overzicht(kind) {
-  const nu = vandaag();
-  const mijn = data.toetsen.filter(t => t.voor.includes(kind.id) && !t.tafel);
-  const straks = mijn.filter(t => !t.datum || t.datum >= nu)
-    .sort((a, b) => (a.datum || '9').localeCompare(b.datum || '9'));
-  const eerder = mijn.filter(t => t.datum && t.datum < nu).sort((a, b) => b.datum.localeCompare(a.datum));
-  const regel = t => el('a', { class: 'toets', href: `#${kind.id}/${t.id}` },
-    el('span', {}, el('strong', {}, `${t.vak}: ${t.titel}`),
-      el('span', { class: 'stil' }, aantal(t) + (t.datum ? `, toets op ${datumTekst(t.datum)}` : ''))),
+// hele dagen tot de toets, 0 = vandaag, onder 0 = geweest
+const dagenTot = datum => Math.round((new Date(datum + 'T12:00') - new Date(vandaag() + 'T12:00')) / 864e5);
+const VAKKEN = ['Nederlands', 'Engels', 'Rekenen'];
+function toetsRegel(kind, t, metVak) {
+  const over = t.datum ? dagenTot(t.datum) : -1;
+  return el('a', { class: 'toets' + (over >= 0 ? ' gepland' : ''), href: `#${kind.id}/${t.id}` },
+    over >= 0 && el('span', { class: 'aftellen' + (over <= 2 ? ' bijna' : '') }, over > 1
+      ? ['nog ', el('b', {}, String(over)), ' dagen'] : el('b', { class: 'woord' }, over ? 'morgen' : 'vandaag')),
+    el('span', { class: 'wat' }, el('strong', {}, metVak ? `${t.vak}: ${t.titel}` : t.titel),
+      el('span', { class: 'stil' }, aantal(t) + (t.datum ? `, ${over >= 0 ? 'toets op' : 'was op'} ${datumTekst(t.datum)}` : ''))),
     sterren(aantalSterren(kind, t)));
+}
+const toetsenVan = kind => data.toetsen.filter(t => t.voor.includes(kind.id));
+const geweest = kind => toetsenVan(kind).filter(t => t.datum && dagenTot(t.datum) < 0).sort((a, b) => b.datum.localeCompare(a.datum));
+function overzicht(kind) {
+  const mijn = toetsenVan(kind), oud = geweest(kind);
+  const gepland = mijn.filter(t => t.datum && dagenTot(t.datum) >= 0).sort((a, b) => a.datum.localeCompare(b.datum));
+  const los = mijn.filter(t => !t.datum && !t.tafel), tafels = tafelsVan(kind).length > 0;
+  const vakken = [...new Set([...VAKKEN, ...los.map(t => t.vak)])]
+    .filter(v => los.some(t => t.vak === v) || (v === 'Rekenen' && tafels));
   toon(terug('#', 'Andere naam kiezen'), el('h1', {}, `Hoi ${kind.naam}, wat ga je oefenen?`),
-    straks.map(regel),
-    tafelsVan(kind).length > 0 && el('a', { class: 'toets', href: `#${kind.id}/tafels` },
-      el('span', {}, el('strong', {}, 'Rekenen: Tafels'), el('span', { class: 'stil' }, 'Eén tafel, of meer tafels door elkaar'))),
-    !straks.length && !tafelsVan(kind).length && el('p', {}, 'Er staat nu geen toets klaar.'),
-    eerder.length > 0 && [el('h2', {}, 'Al geweest'), ...eerder.map(regel)]);
+    el('h2', {}, 'Toetsen die eraan komen'),
+    gepland.length ? gepland.map(t => toetsRegel(kind, t, true)) : el('p', { class: 'stil' }, 'Er staat nu geen toets gepland.'),
+    vakken.map(vak => [el('h2', {}, vak),
+      vak === 'Rekenen' && tafels && el('a', { class: 'toets', href: `#${kind.id}/tafels` },
+        el('span', {}, el('strong', {}, 'Tafels'), el('span', { class: 'stil' }, 'Eén tafel, of meer tafels door elkaar'))),
+      los.filter(t => t.vak === vak).map(t => toetsRegel(kind, t))]).flat(2),
+    oud.length > 0 && el('p', { class: 'onderaan' }, el('a', { class: 'knop', href: `#${kind.id}/geweest` }, `Toetsen die geweest zijn (${oud.length})`)));
+}
+function geweestScherm(kind) {
+  const oud = geweest(kind);
+  toon(terug('#' + kind.id, 'Terug'), el('h1', {}, 'Toetsen die geweest zijn'),
+    oud.length ? oud.map(t => toetsRegel(kind, t, true)) : el('p', {}, 'Er is nog geen toets geweest.'));
 }
 const tafelsVan = kind => data.toetsen.filter(t => t.tafel && t.voor.includes(kind.id));
 function tafelScherm(kind) {
@@ -249,7 +265,7 @@ function nakijk(oordeel, v) {
 function vraagBlad(v, klaar) {
   let invoer;
   if (v.keuzes) {
-    invoer = el('div', { class: 'keuzes' + (letters(v.keuzes) ? ' letters' : '') }, v.keuzes.map(k => el('button', {
+    invoer = el('div', { class: 'keuzes' + (v.heel ? ' letters' : '') }, v.keuzes.map(k => el('button', {
       class: 'keuze', type: 'button', onclick: () => {
         for (const b of invoer.children) b.disabled = true;
         klaar(k, invoer);
@@ -287,7 +303,7 @@ function oefenen(kind, t) {
     const v = rij.shift();
     const blad = vraagBlad(v, (gegeven, invoer) => {
       const oordeel = kijkNa(gegeven, v);
-      if (!telt(oordeel)) rij.splice(Math.min(3, rij.length), 0, v.keuzes ? { ...v, keuzes: legNeer(v.keuzes) } : v);
+      if (!telt(oordeel)) rij.splice(Math.min(3, rij.length), 0, v.keuzes ? { ...v, keuzes: legNeer(v.keuzes, v.heel) } : v);
       if (v.keuzes) for (const b of invoer.children) {
         if (b.textContent === v.antwoord) b.classList.add('goed');
         else if (b.textContent === gegeven) b.classList.add('fout');
@@ -479,6 +495,7 @@ function route() {
   scrollTo(0, 0);
   if (!kind) return start();
   const mix = id?.startsWith('mix-');
+  if (id === 'geweest') return geweestScherm(kind);
   if (id === 'tafels' || (mix && !['oefenen', 'toets'].includes(stand))) return tafelScherm(kind);
   const t = mix ? maakMix(kind, id) : data.toetsen.find(x => x.id === id && x.voor.includes(k));
   if (!t) return overzicht(kind);

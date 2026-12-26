@@ -1,0 +1,26 @@
+{
+  "voor": ["nora"],
+  "vak": "Nederlands",
+  "titel": "au of ou",
+  "opdracht": "Kies de goede letters.",
+  "uitleg": [
+    {"titel": "Weetwoorden", "tekst": "Je hoort geen verschil tussen au en ou. Je moet de woorden onthouden."},
+    {"titel": "Tip", "tekst": "Er zijn minder woorden met au. Leer die uit je hoofd: auto, blauw, pauw, pauze, saus, augustus."}
+  ],
+  "vragen": [
+    {"vraag": "De lucht is bl_w.", "antwoord": "au", "fout": ["ou"], "heel": "blauw", "uitleg": "Je schrijft blauw met au. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "In de p_ze spelen we buiten.", "antwoord": "au", "fout": ["ou"], "heel": "pauze", "uitleg": "Je schrijft pauze met au. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Papa wast de _to.", "antwoord": "au", "fout": ["ou"], "heel": "auto", "uitleg": "Je schrijft auto met au. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "De p_w heeft mooie veren.", "antwoord": "au", "fout": ["ou"], "heel": "pauw", "uitleg": "Je schrijft pauw met au. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Ik wil s_s bij mijn patat.", "antwoord": "au", "fout": ["ou"], "heel": "saus", "uitleg": "Je schrijft saus met au. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "In _gustus is het vakantie.", "antwoord": "au", "fout": ["ou"], "heel": "augustus", "uitleg": "Je schrijft augustus met au. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Die vr_w is mijn juf.", "antwoord": "ou", "fout": ["au"], "heel": "vrouw", "uitleg": "Je schrijft vrouw met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Buiten is het k_d.", "antwoord": "ou", "fout": ["au"], "heel": "koud", "uitleg": "Je schrijft koud met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Opa is al _d.", "antwoord": "ou", "fout": ["au"], "heel": "oud", "uitleg": "Je schrijft oud met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "De ring is van g_d.", "antwoord": "ou", "fout": ["au"], "heel": "goud", "uitleg": "Je schrijft goud met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Er zit veel z_t in de soep.", "antwoord": "ou", "fout": ["au"], "heel": "zout", "uitleg": "Je schrijft zout met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "De tafel is van h_t.", "antwoord": "ou", "fout": ["au"], "heel": "hout", "uitleg": "Je schrijft hout met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Mijn m_w is te lang.", "antwoord": "ou", "fout": ["au"], "heel": "mouw", "uitleg": "Je schrijft mouw met ou. Dit is een weetwoord, dat moet je onthouden."},
+    {"vraag": "Wij b_wen een hut.", "antwoord": "ou", "fout": ["au"], "heel": "bouwen", "uitleg": "Je schrijft bouwen met ou. Dit is een weetwoord, dat moet je onthouden."}
+  ]
+}

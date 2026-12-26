@@ -8,15 +8,15 @@ Statische GitHub-pagina zonder bouwstap. Elke toets is één bestand in `toetsen
 3. Draai `node controleer.js`.
 
 ## Formaat
-- Altijd: `voor` (lijst met kind-id's), `vak`, `titel`. Optioneel: `datum` (JJJJ-MM-DD).
+- Altijd: `voor` (lijst met kind-id's), `vak`, `titel`. `vak` is het kopje op de startpagina (Nederlands, Engels, Rekenen, of een ander vak). `datum` (JJJJ-MM-DD) bij elke echte schooltoets: die staat dan bovenaan met aftellen, en gaat vanzelf een dag na de toets naar "Toetsen die geweest zijn". Zonder datum is het vrije oefenstof onder het vak.
 - Woordjes: `woorden` met `en`, `nl` en optioneel `ook_en` / `ook_nl` (lijst met andere goede antwoorden). `"typen": false` maakt alles meerkeuze.
 - Andere stof: `vragen` met `vraag`, `antwoord`, en optioneel `ook`, `fout` (maakt er meerkeuze van) en `uitleg`. Optioneel `uitleg` op toetsniveau: lijst met `titel` en `tekst`. Optioneel `opdracht`: zin die boven elke vraag staat.
-- Eén letter kiezen: `antwoord` en `fout` zijn losse letters, `heel` is het hele woord voor de uitleg. Laat een kind nooit een heel woord typen als de vraag om één letter gaat.
+- Spelling is helemaal aanklikbaar: geef elke vraag `fout`. Bij een stukje woord (d of t, ei of ij) zijn `antwoord` en `fout` losse letters en is `heel` het hele woord. Laat een kind nooit een heel woord typen als de vraag om één letter gaat.
 - Tafels: `"tafel": 6` zet de toets onder de knop Tafels, waar het kind ook meer tafels door elkaar kan kiezen (20 sommen).
 
 ## Nakijken
 - Engels hoeven de kinderen niet altijd te schrijven: om en om kiezen en typen. Wat er een beetje op lijkt telt als goed, met de juiste spelling erbij.
-- Nederlands typen ze wel, en dat moet goed gespeld zijn. Een kleine spelfout is een half punt, behalve met `"precies": true` op de toets (voor spelling): dan is het fout.
+- Nederlandse vertalingen van Engelse woorden typen ze wel, en dat moet goed gespeld zijn. Een kleine spelfout is een half punt, behalve met `"precies": true` op de toets (voor spelling): dan is het fout.
 - Zeggen (Engelse woorden uitspreken) gebruikt de spraakherkenning van de browser en telt niet mee voor de sterren. Lukt meeluisteren niet, dan kijkt het kind zelf na. De uitspraak hoeft er in deze fase alleen op te lijken ("ship" bij sheep is goed). Zegt het kind een ander Engels woord, dan staat de betekenis erbij: uit de eigen lijsten of uit `woordenboek.json` (vul gerust aan).
 - Hoofdletters tellen niet mee, behalve met `"hoofdletters": true` op de toets of op één woord of vraag.
 

@@ -1,0 +1,34 @@
+{
+  "voor": ["nora"],
+  "vak": "Nederlands",
+  "titel": "Dt: d, t of dt",
+  "opdracht": "Kies de goede letters.",
+  "uitleg": [
+    {"titel": "Ik", "tekst": "Bij ik schrijf je de ik-vorm. Ik word, ik vind."},
+    {"titel": "Hij, zij, het en jij", "tekst": "Dan komt er een t bij de ik-vorm. Hij wordt, jij vindt."},
+    {"titel": "Jij achter het werkwoord", "tekst": "Dan komt er geen t bij. Word jij moe? Vind jij dat leuk?"},
+    {"titel": "Hij achter het werkwoord", "tekst": "Dan blijft de t staan. Wordt hij moe? Vindt hij dat leuk?"},
+    {"titel": "Handig trucje", "tekst": "Zet er lopen neer. Hoor je loopt? Dan komt er een t bij."}
+  ],
+  "vragen": [
+    {"vraag": "Ik wor_ morgen tien.", "antwoord": "d", "fout": ["dt", "t"], "heel": "word", "uitleg": "Bij ik schrijf je de ik-vorm: word. Er komt geen t bij."},
+    {"vraag": "Hij wor_ later piloot.", "antwoord": "dt", "fout": ["d", "t"], "heel": "wordt", "uitleg": "De ik-vorm is word. Er komt een t bij: wordt."},
+    {"vraag": "Wor_ jij snel moe?", "antwoord": "d", "fout": ["dt", "t"], "heel": "Word", "uitleg": "Jij staat achter het werkwoord. Dan komt er geen t bij: word."},
+    {"vraag": "Jij wor_ straks opgehaald.", "antwoord": "dt", "fout": ["d", "t"], "heel": "wordt", "uitleg": "De ik-vorm is word. Er komt een t bij: wordt."},
+    {"vraag": "Wor_ het morgen mooi weer?", "antwoord": "dt", "fout": ["d", "t"], "heel": "Wordt", "uitleg": "Bij het komt er altijd een t bij, ook als het achter het werkwoord staat. word + t = wordt."},
+    {"vraag": "Mijn zus vin_ tekenen leuk.", "antwoord": "dt", "fout": ["d", "t"], "heel": "vindt", "uitleg": "De ik-vorm is vind. Er komt een t bij: vindt."},
+    {"vraag": "Ik vin_ dit lekker.", "antwoord": "d", "fout": ["dt", "t"], "heel": "vind", "uitleg": "Bij ik schrijf je de ik-vorm: vind. Er komt geen t bij."},
+    {"vraag": "Vin_ jij dat ook?", "antwoord": "d", "fout": ["dt", "t"], "heel": "Vind", "uitleg": "Jij staat achter het werkwoord. Dan komt er geen t bij: vind."},
+    {"vraag": "Vin_ hij dat goed?", "antwoord": "dt", "fout": ["d", "t"], "heel": "Vindt", "uitleg": "Bij hij komt er altijd een t bij, ook als hij achter het werkwoord staat. vind + t = vindt."},
+    {"vraag": "Papa rij_ naar huis.", "antwoord": "dt", "fout": ["d", "t"], "heel": "rijdt", "uitleg": "De ik-vorm is rijd. Er komt een t bij: rijdt."},
+    {"vraag": "Het vuur bran_ goed.", "antwoord": "dt", "fout": ["d", "t"], "heel": "brandt", "uitleg": "De ik-vorm is brand. Er komt een t bij: brandt."},
+    {"vraag": "Oma hou_ van taart.", "antwoord": "dt", "fout": ["d", "t"], "heel": "houdt", "uitleg": "De ik-vorm is houd. Er komt een t bij: houdt."},
+    {"vraag": "De juf antwoor_ snel.", "antwoord": "dt", "fout": ["d", "t"], "heel": "antwoordt", "uitleg": "De ik-vorm is antwoord. Er komt een t bij: antwoordt."},
+    {"vraag": "Hij wach_ op de bus.", "antwoord": "t", "fout": ["d", "dt"], "heel": "wacht", "uitleg": "De ik-vorm is wacht. Daar staat al een t, dus er komt er geen bij."},
+    {"vraag": "De hond bij_ in het bot.", "antwoord": "t", "fout": ["d", "dt"], "heel": "bijt", "uitleg": "De ik-vorm is bijt. Daar staat al een t, dus er komt er geen bij."},
+    {"vraag": "Zij zi_ op de bank.", "antwoord": "t", "fout": ["d", "dt"], "heel": "zit", "uitleg": "De ik-vorm is zit. Daar staat al een t, dus er komt er geen bij."},
+    {"vraag": "De lamp heeft lang gebran_.", "antwoord": "d", "fout": ["dt", "t"], "heel": "gebrand", "uitleg": "Dit is een voltooid deelwoord. De ik-vorm brand eindigt al op een d."},
+    {"vraag": "Er is iets geks gebeur_.", "antwoord": "d", "fout": ["dt", "t"], "heel": "gebeurd", "uitleg": "Dit is een voltooid deelwoord. Maak het langer: gebeurde. Je hoort een d."},
+    {"vraag": "Wij hebben hard gewerk_.", "antwoord": "t", "fout": ["d", "dt"], "heel": "gewerkt", "uitleg": "Dit is een voltooid deelwoord. Maak het langer: gewerkte. Je hoort een t."}
+  ]
+}

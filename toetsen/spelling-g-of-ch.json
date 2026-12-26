@@ -1,0 +1,27 @@
+{
+  "voor": ["nora"],
+  "vak": "Nederlands",
+  "titel": "g of ch",
+  "opdracht": "Kies de goede letters.",
+  "uitleg": [
+    {"titel": "Korte klank met een t", "tekst": "Hoor je een korte klank en dan gt? Dan schrijf je bijna altijd cht. Nacht, licht, vrucht."},
+    {"titel": "Let op", "tekst": "Hij zegt en hij legt zijn met een g. Ze komen van zeggen en leggen."},
+    {"titel": "Aan het eind", "tekst": "Maak het woord langer. Dag, want dagen."}
+  ],
+  "vragen": [
+    {"vraag": "In de na_t is het donker.", "antwoord": "ch", "fout": ["g"], "heel": "nacht", "uitleg": "Na een korte klank schrijf je bijna altijd cht."},
+    {"vraag": "Doe het li_t eens aan.", "antwoord": "ch", "fout": ["g"], "heel": "licht", "uitleg": "Na een korte klank schrijf je bijna altijd cht."},
+    {"vraag": "Vier plus vier is a_t.", "antwoord": "ch", "fout": ["g"], "heel": "acht", "uitleg": "Na een korte klank schrijf je bijna altijd cht."},
+    {"vraag": "Superman heeft veel kra_t.", "antwoord": "ch", "fout": ["g"], "heel": "kracht", "uitleg": "Na een korte klank schrijf je bijna altijd cht."},
+    {"vraag": "Een appel is een vru_t.", "antwoord": "ch", "fout": ["g"], "heel": "vrucht", "uitleg": "Na een korte klank schrijf je bijna altijd cht."},
+    {"vraag": "Hij ze_t niks.", "antwoord": "g", "fout": ["ch"], "heel": "zegt", "uitleg": "Zegt komt van zeggen, dus met een g."},
+    {"vraag": "Zij le_t het boek op tafel.", "antwoord": "g", "fout": ["ch"], "heel": "legt", "uitleg": "Legt komt van leggen, dus met een g."},
+    {"vraag": "De juf vraa_t iets.", "antwoord": "g", "fout": ["ch"], "heel": "vraagt", "uitleg": "Vraagt komt van vragen, dus met een g."},
+    {"vraag": "Het vlie_tuig landt.", "antwoord": "g", "fout": ["ch"], "heel": "vliegtuig", "uitleg": "Vliegtuig komt van vliegen, dus met een g."},
+    {"vraag": "Het is een mooie da_.", "antwoord": "g", "fout": ["ch"], "heel": "dag", "uitleg": "Maak het woord langer: dagen. Dus met een g."},
+    {"vraag": "De auto rijdt op de we_.", "antwoord": "g", "fout": ["ch"], "heel": "weg", "uitleg": "Maak het woord langer: wegen. Dus met een g."},
+    {"vraag": "Wij klimmen op de ber_.", "antwoord": "g", "fout": ["ch"], "heel": "berg", "uitleg": "Maak het woord langer: bergen. Dus met een g."},
+    {"vraag": "Wij la_en om de grap.", "antwoord": "ch", "fout": ["g"], "heel": "lachen", "uitleg": "Je schrijft lachen met ch. Dit is een weetwoord."},
+    {"vraag": "Je komt to_ ook?", "antwoord": "ch", "fout": ["g"], "heel": "toch", "uitleg": "Je schrijft toch met ch. Dit is een weetwoord."}
+  ]
+}

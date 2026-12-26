@@ -1,24 +1,23 @@
 {
   "voor": ["nora"],
-  "vak": "Spelling",
+  "vak": "Nederlands",
   "titel": "Eén of twee letters",
-  "opdracht": "Schrijf het woord voor meer dan één.",
-  "precies": true,
+  "opdracht": "Kies het goede woord voor meer dan één.",
   "uitleg": [
     {"titel": "Korte klank", "tekst": "Hoor je een korte klank, zoals in kat? Dan twee medeklinkers: katten."},
     {"titel": "Lange klank", "tekst": "Hoor je een lange klank, zoals in boom? Dan één klinker: bomen."}
   ],
   "vragen": [
     {"vraag": "één raam, twee ___", "antwoord": "ramen", "fout": ["raamen", "rammen"], "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
-    {"vraag": "één tak, twee ___", "antwoord": "takken", "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
-    {"vraag": "één boom, twee ___", "antwoord": "bomen", "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
+    {"vraag": "één tak, twee ___", "antwoord": "takken", "fout": ["taken", "taaken"], "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
+    {"vraag": "één boom, twee ___", "antwoord": "bomen", "fout": ["boomen", "bommen"], "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
     {"vraag": "één pen, twee ___", "antwoord": "pennen", "fout": ["penen", "peenen"], "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
-    {"vraag": "één muur, twee ___", "antwoord": "muren", "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
-    {"vraag": "één kip, twee ___", "antwoord": "kippen", "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
+    {"vraag": "één muur, twee ___", "antwoord": "muren", "fout": ["muuren", "murren"], "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
+    {"vraag": "één kip, twee ___", "antwoord": "kippen", "fout": ["kipen", "kiepen"], "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
     {"vraag": "één peer, twee ___", "antwoord": "peren", "fout": ["peeren", "perren"], "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
-    {"vraag": "één brug, twee ___", "antwoord": "bruggen", "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
+    {"vraag": "één brug, twee ___", "antwoord": "bruggen", "fout": ["brugen", "bruugen"], "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
     {"vraag": "één school, twee ___", "antwoord": "scholen", "fout": ["schoolen", "schollen"], "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker."},
-    {"vraag": "één les, twee ___", "antwoord": "lessen", "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
+    {"vraag": "één les, twee ___", "antwoord": "lessen", "fout": ["lesen", "leesen"], "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
     {"vraag": "één bom, twee ___", "antwoord": "bommen", "fout": ["bomen", "boomen"], "uitleg": "Je hoort een korte klank, dus twee dezelfde medeklinkers."},
     {"vraag": "één vaas, twee ___", "antwoord": "vazen", "fout": ["vaazen", "vasen"], "uitleg": "Je hoort een lange klank aan het eind van het klankstuk, dus één klinker. De s wordt een z."}
   ]
