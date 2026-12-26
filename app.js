@@ -96,10 +96,13 @@ function woordVraag(toets, w, naar, typen) {
     taal: naar, hoofdletters: w.hoofdletters ?? toets.hoofdletters, keuzes: typen ? null : schud([w[naar], ...schud(andere).slice(0, 3)])
   };
 }
+// losse letters (d of t) staan altijd op dezelfde plek, andere keuzes door elkaar
+const letters = keuzes => keuzes.every(k => k.length === 1 && /[a-z]/.test(k));
+const legNeer = keuzes => (letters(keuzes) ? [...keuzes].sort() : schud(keuzes));
 function stofVraag(v, toets) {
   return {
     bron: v, kop: toets.opdracht, precies: toets.precies, vraag: v.vraag, antwoord: String(v.antwoord), goede: [v.antwoord, ...(v.ook || [])].map(String),
-    andere: [], uitleg: v.uitleg, taal: 'nl', hoofdletters: v.hoofdletters ?? toets.hoofdletters, keuzes: v.fout ? schud([v.antwoord, ...v.fout].map(String)) : null
+    andere: [], uitleg: v.uitleg, taal: 'nl', hoofdletters: v.hoofdletters ?? toets.hoofdletters, heel: v.heel, keuzes: v.fout ? legNeer([v.antwoord, ...v.fout].map(String)) : null
   };
 }
 // 20 sommen, eerlijk verdeeld over de gekozen tafels (bij één tafel zijn het er 10)
@@ -210,7 +213,7 @@ function leren(kind, t) {
   const kaarten = t.woorden
     ? t.woorden.map(w => ({ voor: w.en, achter: w.nl, engels: w.en }))
     : [...(t.uitleg || []).map(u => ({ voor: u.titel, achter: u.tekst })),
-       ...t.vragen.map(v => ({ voor: v.vraag, achter: String(v.antwoord), extra: v.uitleg }))];
+       ...t.vragen.map(v => ({ voor: v.vraag, achter: String(v.heel || v.antwoord), extra: v.uitleg }))];
   let i = 0, om = false;
   const teken = focus => {
     const k = kaarten[i];
@@ -238,14 +241,15 @@ function nakijk(oordeel, v) {
   pad.setAttribute('d', TEKENS[oordeel]); svg.append(pad);
   return el('div', { class: 'nakijk is-' + (oordeel === 'lijkt' ? 'goed' : oordeel), role: 'status' }, svg, el('div', {},
     el('b', {}, { goed: 'Goed!', lijkt: 'Goed!', bijna: v.hoofdletters ? 'Bijna goed, let op spelling en hoofdletters' : 'Bijna goed, let op de spelling', fout: 'Nog niet goed' }[oordeel]),
-    oordeel !== 'goed' && el('p', {}, oordeel === 'lijkt' ? 'Je schrijft het zo: ' : 'Het goede antwoord is: ', el('strong', {}, v.antwoord)),
+    oordeel !== 'goed' && el('p', {}, oordeel === 'lijkt' ? 'Je schrijft het zo: ' : 'Het goede antwoord is: ', el('strong', {}, v.heel || v.antwoord)),
+    oordeel === 'goed' && v.heel && el('p', {}, 'Je schrijft: ', el('strong', {}, v.heel)),
     !telt(oordeel) && v.uitleg && el('p', {}, v.uitleg)));
 }
 // Eén vraag tekenen. klaar(gegeven) wordt één keer aangeroepen.
 function vraagBlad(v, klaar) {
   let invoer;
   if (v.keuzes) {
-    invoer = el('div', { class: 'keuzes' }, v.keuzes.map(k => el('button', {
+    invoer = el('div', { class: 'keuzes' + (letters(v.keuzes) ? ' letters' : '') }, v.keuzes.map(k => el('button', {
       class: 'keuze', type: 'button', onclick: () => {
         for (const b of invoer.children) b.disabled = true;
         klaar(k, invoer);
@@ -283,7 +287,7 @@ function oefenen(kind, t) {
     const v = rij.shift();
     const blad = vraagBlad(v, (gegeven, invoer) => {
       const oordeel = kijkNa(gegeven, v);
-      if (!telt(oordeel)) rij.splice(Math.min(3, rij.length), 0, v.keuzes ? { ...v, keuzes: schud(v.keuzes) } : v);
+      if (!telt(oordeel)) rij.splice(Math.min(3, rij.length), 0, v.keuzes ? { ...v, keuzes: legNeer(v.keuzes) } : v);
       if (v.keuzes) for (const b of invoer.children) {
         if (b.textContent === v.antwoord) b.classList.add('goed');
         else if (b.textContent === gegeven) b.classList.add('fout');
@@ -451,7 +455,7 @@ function resultaat(kind, t, uitslag) {
     el('h1', {}, procent >= 90 ? 'Supergoed gedaan!' : procent >= 55 ? 'Goed bezig!' : 'Nog even oefenen, dan lukt het!'),
     el('p', { class: 'cijfer' }, `${punten.toLocaleString('nl-NL')} van ${uitslag.length}`),
     mis.length > 0 && [el('h2', {}, 'Kijk hier nog eens naar'), el('ul', { class: 'fouten' }, mis.map(u => el('li', {},
-      el('strong', {}, u.v.vraag), el('br'), 'Jij: ', el('s', {}, u.gegeven), el('br'), 'Goed: ', el('strong', {}, u.v.antwoord),
+      el('strong', {}, u.v.vraag), el('br'), 'Jij: ', el('s', {}, u.gegeven), el('br'), 'Goed: ', el('strong', {}, u.v.heel || u.v.antwoord),
       u.oordeel === 'bijna' && ' (bijna, half punt)', u.v.uitleg && el('p', { class: 'stil' }, u.v.uitleg))))],
     lijkt.length > 0 && [el('h2', {}, 'Goed gerekend, zo schrijf je het'), el('ul', { class: 'fouten' }, lijkt.map(u => el('li', {},
       `Jij: ${u.gegeven}`, el('br'), 'Zo: ', el('strong', {}, u.v.antwoord))))],
