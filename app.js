@@ -138,7 +138,7 @@ function vandaag() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 const datumTekst = d => new Date(d + 'T12:00').toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-const aantal = t => (t.woorden ? `${t.woorden.length} woorden` : `${t.vragen.length} vragen`);
+const aantal = t => (t.tempo ? 'Zoveel mogelijk sommen op tijd' : t.woorden ? `${t.woorden.length} woorden` : `${t.vragen.length} vragen`);
 
 function start() {
   toon(el('h1', {}, 'Wie gaat er oefenen?'),
@@ -155,7 +155,7 @@ function toetsRegel(kind, t, metVak) {
       ? ['nog ', el('b', {}, String(over)), ' dagen'] : el('b', { class: 'woord' }, over ? 'morgen' : 'vandaag')),
     el('span', { class: 'wat' }, el('strong', {}, metVak ? `${t.vak}: ${t.titel}` : t.titel),
       el('span', { class: 'stil' }, aantal(t) + (t.datum ? `, ${over >= 0 ? 'toets op' : 'was op'} ${datumTekst(t.datum)}` : ''))),
-    sterren(aantalSterren(kind, t)));
+    !t.tempo && sterren(aantalSterren(kind, t)));
 }
 const toetsenVan = kind => data.toetsen.filter(t => t.voor.includes(kind.id));
 const geweest = kind => toetsenVan(kind).filter(t => t.datum && dagenTot(t.datum) < 0).sort((a, b) => b.datum.localeCompare(a.datum));
@@ -169,9 +169,9 @@ function overzicht(kind) {
     el('h2', {}, 'Toetsen die eraan komen'),
     gepland.length ? gepland.map(t => toetsRegel(kind, t, true)) : el('p', { class: 'stil' }, 'Er staat nu geen toets gepland.'),
     vakken.map(vak => [el('h2', {}, vak),
+      los.filter(t => t.vak === vak).map(t => toetsRegel(kind, t)),
       vak === 'Rekenen' && tafels && el('a', { class: 'toets', href: `#${kind.id}/tafels` },
-        el('span', {}, el('strong', {}, 'Tafels'), el('span', { class: 'stil' }, 'Eén tafel, of meer tafels door elkaar'))),
-      los.filter(t => t.vak === vak).map(t => toetsRegel(kind, t))]).flat(2),
+        el('span', {}, el('strong', {}, 'Tafels'), el('span', { class: 'stil' }, 'Eén tafel, of meer tafels door elkaar')))]).flat(2),
     oud.length > 0 && el('p', { class: 'onderaan' }, el('a', { class: 'knop', href: `#${kind.id}/geweest` }, `Toetsen die geweest zijn (${oud.length})`)));
 }
 function geweestScherm(kind) {
@@ -214,6 +214,92 @@ function tafelScherm(kind) {
 function maakMix(kind, id) {
   const nummers = id.split('-').slice(1).map(Number), tafels = tafelsVan(kind).filter(t => nummers.includes(t.tafel));
   return tafels.length ? { id, vak: 'Rekenen', titel: 'Tafels door elkaar', tafels, vragen: tafels.flatMap(t => t.vragen) } : null;
+}
+/* ---------- tempotoets: zoveel mogelijk plus- en minsommen binnen de tijd ---------- */
+const TEMPO = { plus: 'Plus', min: 'Min', samen: 'Plus en min door elkaar' };
+const tempoSleutel = (kind, t, soort) => `${sleutel(kind, t)}:${soort}`;
+let tempoKlok;
+const duur = sec => (sec % 60 ? `${sec} seconden` : sec === 60 ? '1 minuut' : `${sec / 60} minuten`);
+function alleSommen(soort, tot) {
+  const lijst = [];
+  for (let a = 1; a <= tot; a++) for (let b = 1; b <= tot; b++) {
+    if (soort === 'plus' && a + b <= tot) lijst.push({ som: `${a} + ${b}`, uit: a + b });
+    if (soort === 'min' && b <= a) lijst.push({ som: `${a} − ${b}`, uit: a - b });
+  }
+  return lijst;
+}
+// geeft steeds een nieuwe som; pas als alles geweest is, begint de stapel opnieuw
+function sommenmaker(soort, tot) {
+  const stapels = {};
+  const pak = s => { if (!stapels[s]?.length) stapels[s] = schud(alleSommen(s, tot)); return stapels[s].pop(); };
+  return () => pak(soort === 'samen' ? (Math.random() < 0.5 ? 'plus' : 'min') : soort);
+}
+function tempoScherm(kind, t) {
+  const { tot, seconden } = t.tempo;
+  toon(terug('#' + kind.id, 'Alle toetsen'), el('h1', {}, t.titel),
+    el('p', {}, `Maak zoveel mogelijk sommen in ${duur(seconden)}. Tik een knop aan en de tijd begint meteen.`),
+    Object.entries(TEMPO).map(([soort, naam]) => {
+      const beste = lees(tempoSleutel(kind, t, soort))?.beste;
+      return el('a', { class: 'stand', href: `#${kind.id}/${t.id}/${soort}` }, el('strong', {}, naam),
+        el('p', {}, beste ? `Jouw record: ${beste} goed` : `Sommen tot en met ${tot}`));
+    }));
+}
+function tempoToets(kind, t, soort) {
+  const { tot, seconden } = t.tempo, nieuwe = sommenmaker(soort, tot), fouten = [];
+  const eind = Date.now() + seconden * 1000;
+  let goed = 0, nu, sinds = 0, klaar = false;
+  const tijd = el('strong', { class: 'tijd', role: 'timer' }), stand = el('span', { class: 'stil' });
+  const strook = el('i'), som = el('p', { class: 'som', 'aria-live': 'polite' });
+  const cijfers = [...Array(tot).keys()].map(n => n + 1);
+  const knoppen = [...cijfers, 0].sort((a, b) => (a || 9.5) - (b || 9.5)).map(n => el('button', { class: 'cijferknop', type: 'button', onclick: () => tik(n) }, String(n)));
+  const volgende = () => {
+    if (klaar) return;
+    let s; do s = nieuwe(); while (s.som === nu?.som);
+    nu = s; sinds = Date.now(); som.textContent = `${nu.som} =`;
+    knoppen.forEach(k => { k.classList.remove('goed', 'fout'); k.disabled = false; });
+  };
+  const tik = n => {
+    // heel snel dubbel tikken telt niet als antwoord op de volgende som
+    if (klaar || Date.now() - sinds < 200) return;
+    if (n === nu.uit) { goed++; stand.textContent = `${goed} goed`; return volgende(); }
+    fouten.push({ ...nu, gegeven: n });
+    knoppen.forEach(k => {
+      k.disabled = true;
+      if (+k.textContent === nu.uit) k.classList.add('goed');
+      if (+k.textContent === n) k.classList.add('fout');
+    });
+    som.textContent = `${nu.som} = ${nu.uit}`;
+    setTimeout(volgende, 1200);
+  };
+  const loop = () => {
+    const over = Math.max(0, Math.ceil((eind - Date.now()) / 1000));
+    tijd.textContent = `${Math.floor(over / 60)}:${String(over % 60).padStart(2, '0')}`;
+    tijd.classList.toggle('bijna', over <= 10);
+    strook.style.width = `${100 * over / seconden}%`;
+    if (!over && !klaar) { klaar = true; clearInterval(tempoKlok); tempoUitslag(kind, t, soort, goed, fouten); }
+  };
+  clearInterval(tempoKlok);
+  stand.textContent = '0 goed';
+  toon(el('div', { class: 'tempokop' }, terug(`#${kind.id}/${t.id}`, 'Stoppen'), stand, tijd), el('div', { class: 'balk' }, strook),
+    el('section', { class: 'blad' }, som, el('div', { class: 'cijfers' + (tot > 10 ? ' veel' : '') }, knoppen)));
+  volgende(); sinds = 0; loop();
+  tempoKlok = setInterval(loop, 200);
+}
+function tempoUitslag(kind, t, soort, goed, fouten) {
+  const plek = tempoSleutel(kind, t, soort), oud = lees(plek)?.beste ?? 0, record = goed > oud;
+  if (record) bewaar(plek, { beste: goed });
+  toon(terug(`#${kind.id}/${t.id}`, 'Terug'), el('section', { class: 'blad' },
+    el('h1', {}, record ? (oud ? 'Nieuw record!' : 'Goed gedaan!') : 'De tijd is om!'),
+    el('p', { class: 'cijfer' }, `${goed} goed`),
+    el('p', {}, record && oud ? `Je oude record was ${oud}.` : oud ? `Je record is ${Math.max(oud, goed)}.` : 'Dit is nu je record. Kun je het verbeteren?'),
+    fouten.length > 0 && [el('h2', {}, 'Deze gingen nog niet goed'), el('ul', { class: 'fouten' },
+      fouten.map(f => el('li', {}, el('strong', {}, `${f.som} = ${f.uit}`), el('br'), 'Jij: ', el('s', {}, String(f.gegeven)))))],
+    // even wachten, zodat een laatste snelle tik niet per ongeluk opnieuw start
+    el('div', { class: 'rij' }, el('button', { class: 'knop vol', type: 'button', disabled: true, id: 'opnieuw', onclick: () => tempoToets(kind, t, soort) }, 'Nog een keer'),
+      el('a', { class: 'knop', href: `#${kind.id}/${t.id}` }, 'Andere sommen'))));
+  const knop = document.getElementById('opnieuw');
+  setTimeout(() => { knop.disabled = false; }, 1000);
+  scrollTo(0, 0); app.focus();
 }
 function kies(kind, t) {
   const basis = `#${kind.id}/${t.id}/`, score = lees(sleutel(kind, t));
@@ -488,6 +574,7 @@ function resultaat(kind, t, uitslag) {
 function route() {
   if (kanSpreken) speechSynthesis.cancel();
   stopLuisteren();
+  clearInterval(tempoKlok);
   const [k, id, stand] = location.hash.slice(1).split('/');
   const kind = data.kinderen.find(x => x.id === k);
   document.body.dataset.kleur = kind?.kleur || '';
@@ -499,6 +586,7 @@ function route() {
   if (id === 'tafels' || (mix && !['oefenen', 'toets'].includes(stand))) return tafelScherm(kind);
   const t = mix ? maakMix(kind, id) : data.toetsen.find(x => x.id === id && x.voor.includes(k));
   if (!t) return overzicht(kind);
+  if (t.tempo) return Object.hasOwn(TEMPO, stand || '') ? tempoToets(kind, t, stand) : tempoScherm(kind, t);
   ({ leren, oefenen, zeggen, toets: doeToets }[stand] || kies)(kind, t);
 }
 async function haal(pad) {

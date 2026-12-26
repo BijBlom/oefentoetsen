@@ -12,6 +12,7 @@ Statische GitHub-pagina zonder bouwstap. Elke toets is één bestand in `toetsen
 - Woordjes: `woorden` met `en`, `nl` en optioneel `ook_en` / `ook_nl` (lijst met andere goede antwoorden). `"typen": false` maakt alles meerkeuze.
 - Andere stof: `vragen` met `vraag`, `antwoord`, en optioneel `ook`, `fout` (maakt er meerkeuze van) en `uitleg`. Optioneel `uitleg` op toetsniveau: lijst met `titel` en `tekst`. Optioneel `opdracht`: zin die boven elke vraag staat.
 - Spelling is helemaal aanklikbaar: geef elke vraag `fout`. Bij een stukje woord (d of t, ei of ij) zijn `antwoord` en `fout` losse letters en is `heel` het hele woord. Laat een kind nooit een heel woord typen als de vraag om één letter gaat.
+- Tempotoets: `"tempo": { "tot": 10, "seconden": 120 }` in plaats van vragen. De pagina maakt zelf plus- en minsommen tot en met dat getal.
 - Tafels: `"tafel": 6` zet de toets onder de knop Tafels, waar het kind ook meer tafels door elkaar kan kiezen (20 sommen).
 
 ## Nakijken

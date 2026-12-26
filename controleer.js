@@ -11,7 +11,8 @@ for (const id of index.toetsen) {
   if (!t.vak || !t.titel) mis('vak of titel ontbreekt');
   if (!t.voor?.length || t.voor.some(k => !index.kinderen.some(x => x.id === k))) mis('voor klopt niet');
   if (t.datum && (!/^\d{4}-\d\d-\d\d$/.test(t.datum) || isNaN(new Date(t.datum)))) mis('datum moet JJJJ-MM-DD zijn');
-  if (!t.woorden === !t.vragen) mis('gebruik woorden of vragen, niet allebei');
+  if ([t.woorden, t.vragen, t.tempo].filter(Boolean).length !== 1) mis('gebruik precies één van: woorden, vragen, tempo');
+  if (t.tempo && !(t.tempo.tot > 1 && t.tempo.seconden > 0)) mis('tempo heeft tot en seconden nodig');
   if (t.woorden && t.woorden.length < 4) mis('minimaal 4 woorden nodig');
   for (const w of t.woorden || []) if (!w.en?.trim() || !w.nl?.trim()) mis(`leeg woord ${JSON.stringify(w)}`);
   for (const v of t.vragen || []) {

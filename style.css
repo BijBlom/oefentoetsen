@@ -42,6 +42,17 @@ main:focus-visible{outline:0}
 .aftellen.bijna{background:var(--fout)}
 .onderaan{margin-top:2.5rem}
 @media(max-width:30rem){.gepland{flex-wrap:wrap}.gepland .sterren{margin-left:6.2rem;margin-top:-.6rem}}
+/* tempotoets */
+.tempokop{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.tijd{font-size:1.7rem;font-variant-numeric:tabular-nums}
+.tijd.bijna{color:var(--fout)}
+.som{font-size:clamp(2.6rem,13vw,4rem);font-weight:700;line-height:1.2;text-align:center;margin:0 0 1.2rem}
+.cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.cijfers.veel{grid-template-columns:repeat(5,1fr)}
+.cijferknop{min-height:64px;border:2px solid var(--rand);border-radius:8px;background:#fff;color:var(--inkt);font-size:1.8rem;font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cijferknop:active:enabled{background:var(--kaft);color:#fff}
+.cijferknop.goed{border-color:var(--goed);background:#e5f5ed}
+.cijferknop.fout{border-color:var(--fout);background:#fdecea}
 /* tafels */
 .tafels{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem}
 .tafels .toets{flex-direction:column;align-items:flex-start;gap:.1rem;margin:0;padding:.7rem .9rem}
