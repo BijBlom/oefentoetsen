@@ -217,7 +217,7 @@ function maakMix(kind, id) {
 }
 /* ---------- tempotoets: zoveel mogelijk plus- en minsommen binnen de tijd ---------- */
 const TEMPO = { plus: 'Plus', min: 'Min', samen: 'Plus en min door elkaar' };
-const tempoSleutel = (kind, t, soort) => `${sleutel(kind, t)}:${soort}`;
+const tempoSleutel = (kind, t, soort) => `${sleutel(kind, t)}:${soort}-${t.tempo.seconden}`;
 let tempoKlok;
 const duur = sec => (sec % 60 ? `${sec} seconden` : sec === 60 ? '1 minuut' : `${sec / 60} minuten`);
 function alleSommen(soort, tot) {
@@ -247,53 +247,52 @@ function tempoScherm(kind, t) {
 function tempoToets(kind, t, soort) {
   const { tot, seconden } = t.tempo, nieuwe = sommenmaker(soort, tot), fouten = [];
   const eind = Date.now() + seconden * 1000;
-  let goed = 0, nu, sinds = 0, klaar = false;
+  let goed = 0, nu, mis = [], sinds = 0, klaar = false;
   const tijd = el('strong', { class: 'tijd', role: 'timer' }), stand = el('span', { class: 'stil' });
-  const strook = el('i'), som = el('p', { class: 'som', 'aria-live': 'polite' });
+  const strook = el('i'), som = el('p', { class: 'som', 'aria-live': 'polite' }), hint = el('p', { class: 'hint', role: 'status' });
   const cijfers = [...Array(tot).keys()].map(n => n + 1);
   const knoppen = [...cijfers, 0].sort((a, b) => (a || 9.5) - (b || 9.5)).map(n => el('button', { class: 'cijferknop', type: 'button', onclick: () => tik(n) }, String(n)));
   const volgende = () => {
     if (klaar) return;
     let s; do s = nieuwe(); while (s.som === nu?.som);
-    nu = s; sinds = Date.now(); som.textContent = `${nu.som} =`;
-    knoppen.forEach(k => { k.classList.remove('goed', 'fout'); k.disabled = false; });
+    nu = s; mis = []; hint.textContent = ''; sinds = Date.now(); som.textContent = `${nu.som} =`;
+    knoppen.forEach(k => { k.classList.remove('fout'); k.disabled = false; });
   };
   const tik = n => {
     // heel snel dubbel tikken telt niet als antwoord op de volgende som
     if (klaar || Date.now() - sinds < 200) return;
     if (n === nu.uit) { goed++; stand.textContent = `${goed} goed`; return volgende(); }
-    fouten.push({ ...nu, gegeven: n });
-    knoppen.forEach(k => {
-      k.disabled = true;
-      if (+k.textContent === nu.uit) k.classList.add('goed');
-      if (+k.textContent === n) k.classList.add('fout');
-    });
-    som.textContent = `${nu.som} = ${nu.uit}`;
-    setTimeout(volgende, 1200);
+    // de som blijft staan tot hij goed is; het foute cijfer valt weg
+    if (!mis.length) fouten.push({ ...nu, mis });
+    mis.push(n);
+    const k = knoppen.find(x => +x.textContent === n);
+    k.classList.add('fout'); k.disabled = true;
+    hint.textContent = 'Nog niet goed, probeer het nog eens.';
   };
   const loop = () => {
     const over = Math.max(0, Math.ceil((eind - Date.now()) / 1000));
     tijd.textContent = `${Math.floor(over / 60)}:${String(over % 60).padStart(2, '0')}`;
     tijd.classList.toggle('bijna', over <= 10);
     strook.style.width = `${100 * over / seconden}%`;
-    if (!over && !klaar) { klaar = true; clearInterval(tempoKlok); tempoUitslag(kind, t, soort, goed, fouten); }
+    if (!over && !klaar) { klaar = true; clearInterval(tempoKlok); tempoUitslag(kind, t, soort, goed, goed - fouten.filter(f => f.mis !== mis).length, fouten); }
   };
   clearInterval(tempoKlok);
   stand.textContent = '0 goed';
   toon(el('div', { class: 'tempokop' }, terug(`#${kind.id}/${t.id}`, 'Stoppen'), stand, tijd), el('div', { class: 'balk' }, strook),
-    el('section', { class: 'blad' }, som, el('div', { class: 'cijfers' + (tot > 10 ? ' veel' : '') }, knoppen)));
+    el('section', { class: 'blad' }, som, hint, el('div', { class: 'cijfers' + (tot > 10 ? ' veel' : '') }, knoppen)));
   volgende(); sinds = 0; loop();
   tempoKlok = setInterval(loop, 200);
 }
-function tempoUitslag(kind, t, soort, goed, fouten) {
+function tempoUitslag(kind, t, soort, goed, inEenKeer, fouten) {
   const plek = tempoSleutel(kind, t, soort), oud = lees(plek)?.beste ?? 0, record = goed > oud;
   if (record) bewaar(plek, { beste: goed });
   toon(terug(`#${kind.id}/${t.id}`, 'Terug'), el('section', { class: 'blad' },
     el('h1', {}, record ? (oud ? 'Nieuw record!' : 'Goed gedaan!') : 'De tijd is om!'),
-    el('p', { class: 'cijfer' }, `${goed} goed`),
-    el('p', {}, record && oud ? `Je oude record was ${oud}.` : oud ? `Je record is ${Math.max(oud, goed)}.` : 'Dit is nu je record. Kun je het verbeteren?'),
-    fouten.length > 0 && [el('h2', {}, 'Deze gingen nog niet goed'), el('ul', { class: 'fouten' },
-      fouten.map(f => el('li', {}, el('strong', {}, `${f.som} = ${f.uit}`), el('br'), 'Jij: ', el('s', {}, String(f.gegeven)))))],
+    el('p', { class: 'cijfer' }, goed === 1 ? '1 som goed' : `${goed} sommen goed`),
+    goed > 0 && el('p', {}, inEenKeer === goed ? 'Allemaal in één keer goed!' : `${inEenKeer} daarvan in één keer goed.`),
+    el('p', {}, record && oud ? `Je oude record was ${oud}.` : oud ? `Je record is ${Math.max(oud, goed)}.` : goed ? 'Dit is nu je record. Kun je het verbeteren?' : 'Probeer het nog een keer.'),
+    fouten.length > 0 && [el('h2', {}, 'Deze waren nog lastig'), el('ul', { class: 'fouten' },
+      fouten.map(f => el('li', {}, el('strong', {}, `${f.som} = ${f.uit}`), el('br'), 'Jij: ', el('s', {}, f.mis.join(', ')))))],
     // even wachten, zodat een laatste snelle tik niet per ongeluk opnieuw start
     el('div', { class: 'rij' }, el('button', { class: 'knop vol', type: 'button', disabled: true, id: 'opnieuw', onclick: () => tempoToets(kind, t, soort) }, 'Nog een keer'),
       el('a', { class: 'knop', href: `#${kind.id}/${t.id}` }, 'Andere sommen'))));

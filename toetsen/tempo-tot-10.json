@@ -2,5 +2,5 @@
   "voor": ["jesse"],
   "vak": "Rekenen",
   "titel": "Tempotoets tot 10",
-  "tempo": { "tot": 10, "seconden": 120 }
+  "tempo": { "tot": 10, "seconden": 60 }
 }
